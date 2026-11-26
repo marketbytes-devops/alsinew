@@ -1,19 +1,20 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 import Banner from "../../components/UiComponents/Banner";
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
 
-import landingImage from "../../assets/images/Landing/Portugal/banner-portugal.webp";
-import courierImage from "../../assets/images/Landing/Portugal/courier-portugal.webp";
-import deliveryImg from "../../assets/images/Landing/Portugal/delivery-portugal.webp";
-import serveImg from "../../assets/images/Landing/Portugal/serve-portugal.webp";
-import packingImg from "../../assets/images/Landing/Portugal/packing-portugal.webp";
-import handlingImg from "../../assets/images/Landing/Portugal/handling-portugal.webp";
-import projectImg from "../../assets/images/Landing/Portugal/project-portugal.webp";
-import expertImg from "../../assets/images/Landing/Portugal/expert-portugal.webp";
+
+const landingImage = "/assets/banner-portugal.webp";
+const courierImage = "/assets/courier-portugal.webp";
+const deliveryImg = "/assets/delivery-portugal.webp";
+const serveImg = "/assets/serve-portugal.webp";
+const packingImg = "/assets/packing-portugal.webp";
+const handlingImg = "/assets/handling-portugal.webp";
+const projectImg = "/assets/project-portugal.webp";
+const expertImg = "/assets/expert-portugal.webp";
 
 import portugalData from "./portugalData.js";
 
@@ -36,6 +37,41 @@ const Portugal = () => {
     const [activeIndex, useStateIndex] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
+    useEffect(() => {
+        const applyMeta = () => {
+            if (meta?.title) {
+                document.title = meta.title;
+            }
+            if (meta?.description) {
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute("content", meta.description);
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute("content", meta.description);
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute("content", meta.description);
+            }
+            if (meta?.title) {
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute("content", meta.title);
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute("content", meta.title);
+            }
+        };
+
+        applyMeta();
+        const t1 = setTimeout(applyMeta, 50);
+        const t2 = setTimeout(applyMeta, 200);
+        const t3 = setTimeout(applyMeta, 800);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+        };
+    }, [meta]);
+
+
+
     const toggleAccordion = (index) => {
         useStateIndex(activeIndex === index ? null : index);
     };
@@ -45,10 +81,10 @@ const Portugal = () => {
 
     return (
         <>
-            
-
-            {/* Banner Section */}
-            <Banner bgImage={landingImage} title={hero.title} bgImageAlt="World cargo map showing global shipping routes for cargo shipping Oman to Portugal" />
+            <title>{meta?.title}</title>
+            <meta name="description" content={meta?.description} />
+{/* Banner Section */}
+            <Banner bgImage={landingImage} title={hero.title} bgImageAlt={reliableCargo.imageAlt} />
 
             {/* Hero Section: Sub-header Block (Dark Blue Background) */}
             <section className="relative w-full bg-[#125194] text-white py-12 sm:py-16 border-b border-white/10">
@@ -94,7 +130,7 @@ const Portugal = () => {
                         <div className="flex items-center justify-center">
                             <img
                                 src={courierImage?.src || courierImage}
-                                alt="Aerial view of a cargo container ship at sea for cargo shipping Oman to Portugal"
+                                alt={reliableCargo.imageAlt}
                                 className="w-full h-auto max-h-[500px] object-cover rounded-2xl shadow-xl border border-gray-100"
                             />
                         </div>
@@ -140,7 +176,7 @@ const Portugal = () => {
                         <div className="flex items-center justify-center">
                             <img
                                 src={deliveryImg?.src || deliveryImg}
-                                alt="Air freight cargo plane on the runway at dusk for cargo shipping Oman to Portugal"
+                                alt={airFreight.imageAlt}
                                 className="w-full h-auto max-h-[450px] object-cover rounded-2xl shadow-xl border border-gray-100"
                             />
                         </div>
@@ -155,7 +191,7 @@ const Portugal = () => {
                         <div className="flex items-center justify-center order-2 lg:order-1">
                             <img
                                 src={serveImg?.src || serveImg}
-                                alt="Large container ship sailing on ocean waves for cargo shipping Oman to Portugal"
+                                alt={seaFreight.imageAlt}
                                 className="w-full h-auto max-h-[450px] object-cover rounded-2xl shadow-xl border border-gray-100"
                             />
                         </div>
@@ -221,7 +257,7 @@ const Portugal = () => {
                         <div className="flex items-center justify-center">
                             <img
                                 src={handlingImg?.src || handlingImg}
-                                alt="Port terminal hub with safety engineers managing cargo shipping Oman to Portugal"
+                                alt={commercialCargo.imageAlt}
                                 className="w-full h-auto max-h-[450px] object-cover rounded-2xl shadow-xl border border-gray-100"
                             />
                         </div>
@@ -236,7 +272,7 @@ const Portugal = () => {
                         <div className="flex items-center justify-center order-2 lg:order-1">
                             <img
                                 src={projectImg?.src || projectImg}
-                                alt="Heavy lift transporter trailer carrying project cargo shipping Oman to Portugal"
+                                alt={projectCargo.imageAlt}
                                 className="w-full h-auto max-h-[450px] object-cover rounded-2xl shadow-xl border border-gray-100"
                             />
                         </div>
@@ -303,7 +339,7 @@ const Portugal = () => {
                         <div className="flex items-center justify-center">
                             <img
                                 src={expertImg?.src || expertImg}
-                                alt="Customs officer inspecting cargo shipments for cargo shipping Oman to Portugal"
+                                alt={freightForwarding.imageAlt}
                                 className="w-full h-auto max-h-[450px] object-cover rounded-2xl shadow-xl border border-gray-100"
                             />
                         </div>

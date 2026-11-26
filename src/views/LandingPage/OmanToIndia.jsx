@@ -83,7 +83,7 @@ const OmanToIndia = () => {
             
 
             {/* Banner Section */}
-            <Banner bgImage={landingImage} title={hero.title} bgImageAlt="World cargo map showing global shipping routes for cargo shipping Oman to India" />
+            <Banner bgImage={landingImage} title={hero.title} bgImageAlt={reliableCargo.imageAlt} />
 
             {/* Hero Section: Sub-header Block (Dark Blue Background) */}
             <section className="relative w-full bg-[#125194] text-white py-12 sm:py-16 border-b border-white/10">

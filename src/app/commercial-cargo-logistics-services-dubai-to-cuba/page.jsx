@@ -1,21 +1,24 @@
 import DubaiToCubaCargo from "@/views/LandingPage/DubaiToCubaCargo";
+import DubaiToCubaCargoData from "@/views/LandingPage/DubaiToCubaCargoData.js";
 
 export const metadata = {
-  title: "Commercial Cargo and Logistics Services from Dubai to Cuba",
-  description: "Ship commercial cargo from Dubai to Cuba with ALSI Global. Air & sea freight, FCL/LCL shipping, customs support, and reliable logistics solutions.",
+  title: {
+    absolute: DubaiToCubaCargoData.meta.title,
+  },
+  description: DubaiToCubaCargoData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/commercial-cargo-logistics-services-dubai-to-cuba",
   },
   openGraph: {
-    title: "Commercial Cargo and Logistics Services from Dubai to Cuba",
-    description: "Ship commercial cargo from Dubai to Cuba with ALSI Global. Air & sea freight, FCL/LCL shipping, customs support, and reliable logistics solutions.",
+    title: DubaiToCubaCargoData.meta.title,
+    description: DubaiToCubaCargoData.meta.description,
     url: "https://www.alsiglobal.com/commercial-cargo-logistics-services-dubai-to-cuba",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Commercial Cargo and Logistics Services from Dubai to Cuba",
-    description: "Ship commercial cargo from Dubai to Cuba with ALSI Global. Air & sea freight, FCL/LCL shipping, customs support, and reliable logistics solutions.",
+    title: DubaiToCubaCargoData.meta.title,
+    description: DubaiToCubaCargoData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

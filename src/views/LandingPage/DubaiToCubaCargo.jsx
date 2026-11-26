@@ -1,5 +1,5 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
@@ -7,15 +7,16 @@ import Banner from "../../components/UiComponents/Banner";
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
 
 // Banner image
-import landingImage from "../../assets/images/Landing/DubaiToCuba/commercial-cargo-services-dubai-to-cuba-banner.webp";
 
 // Section images
-import reliableCargoImg from "../../assets/images/Landing/DubaiToCuba/commercial-cargo-transportation-logistics-dubai-to-cuba.webp";
-import airFreightImg from "../../assets/images/Landing/DubaiToCuba/air-freight-services-dubai-to-cuba.webp";
-import seaFreightImg from "../../assets/images/Landing/DubaiToCuba/sea-freight-services-dubai-to-cuba.webp";
-import commercialCargoImg from "../../assets/images/Landing/DubaiToCuba/commercial-cargo-dubai-to-cuba.webp";
-import projectCargoImg from "../../assets/images/Landing/commonimages/Project Cargo.webp";
-import freightForwardingImg from "../../assets/images/Landing/DubaiToCuba/freight-forwarding-dubai-to-cuba.webp";
+
+const landingImage = "/assets/commercial-cargo-services-dubai-to-cuba-banner.webp";
+const reliableCargoImg = "/assets/commercial-cargo-transportation-logistics-dubai-to-cuba.webp";
+const airFreightImg = "/assets/air-freight-services-dubai-to-cuba.webp";
+const seaFreightImg = "/assets/sea-freight-services-dubai-to-cuba.webp";
+const commercialCargoImg = "/assets/commercial-cargo-dubai-to-cuba.webp";
+const projectCargoImg = "/assets/Project Cargo.webp";
+const freightForwardingImg = "/assets/freight-forwarding-dubai-to-cuba.webp";
 
 import DubaiToCubaCargoData from "./DubaiToCubaCargoData.js";
 
@@ -38,6 +39,41 @@ const DubaiToCubaCargo = () => {
     const [activeIndex, setActiveIndex] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
+    useEffect(() => {
+        const applyMeta = () => {
+            if (meta?.title) {
+                document.title = meta.title;
+            }
+            if (meta?.description) {
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute("content", meta.description);
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute("content", meta.description);
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute("content", meta.description);
+            }
+            if (meta?.title) {
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute("content", meta.title);
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute("content", meta.title);
+            }
+        };
+
+        applyMeta();
+        const t1 = setTimeout(applyMeta, 50);
+        const t2 = setTimeout(applyMeta, 200);
+        const t3 = setTimeout(applyMeta, 800);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+        };
+    }, [meta]);
+
+
+
     const toggleAccordion = (index) => {
         setActiveIndex(activeIndex === index ? null : index);
     };
@@ -47,10 +83,10 @@ const DubaiToCubaCargo = () => {
 
     return (
         <>
-            
-
-            {/* Banner Section */}
-            <Banner bgImage={landingImage} title={hero.title} bgImageAlt={meta.title} />
+            <title>{meta?.title}</title>
+            <meta name="description" content={meta?.description} />
+{/* Banner Section */}
+            <Banner bgImage={landingImage} title={hero.title} bgImageAlt={reliableCargo.imageAlt} />
 
             {/* Hero Section */}
             <section className="relative w-full bg-[#125194] text-white py-12 sm:py-16 border-b border-white/10">
