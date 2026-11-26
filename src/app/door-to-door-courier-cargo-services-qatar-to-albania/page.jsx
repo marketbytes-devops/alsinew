@@ -1,21 +1,24 @@
 import Albania from "@/views/LandingPage/Albania";
 
 export const metadata = {
-  title: "International Cargo & Logistics Services from Qatar to Albania | ALSI",
-  description: "ALSI Global delivers dependable cargo shipping and logistics services from Qatar to Albania, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+  title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+  description:
+    "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-qatar-to-albania",
   },
   openGraph: {
-    title: "International Cargo & Logistics Services from Qatar to Albania | ALSI",
-    description: "ALSI Global delivers dependable cargo shipping and logistics services from Qatar to Albania, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+    description:
+      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing across Oman, UAE, Qatar, and Saudi Arabia.",
     url: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-qatar-to-albania",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "International Cargo & Logistics Services from Qatar to Albania | ALSI",
-    description: "ALSI Global delivers dependable cargo shipping and logistics services from Qatar to Albania, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+    description:
+      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
     images: ["/images/og-preview.jpg"],
   },
 };
