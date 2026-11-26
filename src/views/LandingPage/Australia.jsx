@@ -36,33 +36,36 @@ const Australia = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     useEffect(() => {
-        if (meta?.title) {
-            document.title = meta.title;
-        }
-        if (meta?.description) {
-            const desc = document.querySelector('meta[name="description"]');
-            if (desc) {
-                desc.setAttribute("content", meta.description);
+        const applyMeta = () => {
+            if (meta?.title) {
+                document.title = meta.title;
             }
-            const ogDesc = document.querySelector('meta[property="og:description"]');
-            if (ogDesc) {
-                ogDesc.setAttribute("content", meta.description);
+            if (meta?.description) {
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute("content", meta.description);
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute("content", meta.description);
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute("content", meta.description);
             }
-            const twDesc = document.querySelector('meta[name="twitter:description"]');
-            if (twDesc) {
-                twDesc.setAttribute("content", meta.description);
+            if (meta?.title) {
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute("content", meta.title);
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute("content", meta.title);
             }
-        }
-        if (meta?.title) {
-            const ogTitle = document.querySelector('meta[property="og:title"]');
-            if (ogTitle) {
-                ogTitle.setAttribute("content", meta.title);
-            }
-            const twTitle = document.querySelector('meta[name="twitter:title"]');
-            if (twTitle) {
-                twTitle.setAttribute("content", meta.title);
-            }
-        }
+        };
+
+        applyMeta();
+        const t1 = setTimeout(applyMeta, 50);
+        const t2 = setTimeout(applyMeta, 200);
+        const t3 = setTimeout(applyMeta, 800);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+        };
     }, [meta]);
 
     const toggleAccordion = (index) => {
@@ -74,6 +77,8 @@ const Australia = () => {
 
     return (
         <>
+            <title>{meta?.title}</title>
+            <meta name="description" content={meta?.description} />
             
 
             {/* Banner Section */}
