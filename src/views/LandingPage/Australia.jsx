@@ -1,19 +1,18 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 import Banner from "../../components/UiComponents/Banner";
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
 
-import landingImage from "../../assets/images/Landing/Australia/banner-australia.webp";
-import courierImage from "../../assets/images/Landing/Australia/courier-australia.webp";
-import deliveryImg from "../../assets/images/Landing/Australia/delivery-australia.webp";
-import serveImg from "../../assets/images/Landing/Australia/serve-australia.webp";
-import packingImg from "../../assets/images/Landing/Australia/packing-australia.webp";
-import handlingImg from "../../assets/images/Landing/Australia/handling-australia.webp";
-import projectImg from "../../assets/images/Landing/Australia/project-australia.webp";
-import expertImg from "../../assets/images/Landing/Australia/expert-australia.webp";
+const landingImage = "/assets/banner2.webp";
+const courierImage = "/assets/courier2.webp";
+const deliveryImg = "/assets/delivery2.webp";
+const serveImg = "/assets/serve.webp";
+const handlingImg = "/assets/handling2.webp";
+const projectImg = "/assets/project.webp";
+const expertImg = "/assets/expert2.webp";
 
 import australiaData from "./australiaData.js";
 
@@ -35,6 +34,36 @@ const Australia = () => {
 
     const [activeIndex, useStateIndex] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
+
+    useEffect(() => {
+        if (meta?.title) {
+            document.title = meta.title;
+        }
+        if (meta?.description) {
+            const desc = document.querySelector('meta[name="description"]');
+            if (desc) {
+                desc.setAttribute("content", meta.description);
+            }
+            const ogDesc = document.querySelector('meta[property="og:description"]');
+            if (ogDesc) {
+                ogDesc.setAttribute("content", meta.description);
+            }
+            const twDesc = document.querySelector('meta[name="twitter:description"]');
+            if (twDesc) {
+                twDesc.setAttribute("content", meta.description);
+            }
+        }
+        if (meta?.title) {
+            const ogTitle = document.querySelector('meta[property="og:title"]');
+            if (ogTitle) {
+                ogTitle.setAttribute("content", meta.title);
+            }
+            const twTitle = document.querySelector('meta[name="twitter:title"]');
+            if (twTitle) {
+                twTitle.setAttribute("content", meta.title);
+            }
+        }
+    }, [meta]);
 
     const toggleAccordion = (index) => {
         useStateIndex(activeIndex === index ? null : index);
