@@ -1,5 +1,5 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
@@ -34,6 +34,24 @@ const QatarToJordan = () => {
 
     const [activeIndex, useStateIndex] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
+
+    useEffect(() => {
+        if (meta?.title) {
+            document.title = meta.title;
+        }
+        if (meta?.description) {
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc) {
+                metaDesc.setAttribute('content', meta.description);
+            }
+        }
+        if (meta?.primaryKeyword && meta?.secondaryKeywords && meta?.lsiKeywords) {
+            const metaKeywords = document.querySelector('meta[name="keywords"]');
+            if (metaKeywords) {
+                metaKeywords.setAttribute('content', `${meta.primaryKeyword}, ${meta.secondaryKeywords.join(', ')}, ${meta.lsiKeywords.join(', ')}`);
+            }
+        }
+    }, [meta]);
 
     const toggleAccordion = (index) => {
         useStateIndex(activeIndex === index ? null : index);

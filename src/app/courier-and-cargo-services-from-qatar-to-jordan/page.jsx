@@ -2,36 +2,33 @@ import QatarToJordan from "@/views/LandingPage/QatarToJordan";
 
 export const metadata = {
   title: {
-    absolute: "International Cargo & Logistics Services from Qatar to Jordan | ALSI",
+    absolute: "ALSI Global LLC - Comprehensive Logistics Solutions",
   },
   description:
-    "ALSI Global delivers reliable cargo shipping and logistics services from Qatar to Jordan, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
   keywords: [
-    "cargo shipping Qatar to Jordan",
-    "logistics services Qatar to Jordan",
-    "air freight Qatar to Jordan",
-    "sea freight Qatar to Jordan",
-    "freight forwarding Qatar to Jordan",
-    "customs clearance Jordan",
-    "project cargo logistics",
-    "commercial cargo transportation",
-    "cargo transportation process",
+    "logistics solutions Oman",
+    "customs clearance UAE",
+    "freight forwarding Qatar",
+    "warehousing Saudi Arabia",
+    "project cargo services",
+    "ALSI Global LLC",
   ],
   alternates: {
     canonical: "https://www.alsiglobal.com/courier-and-cargo-services-from-qatar-to-jordan",
   },
   openGraph: {
-    title: "International Cargo & Logistics Services from Qatar to Jordan | ALSI",
+    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
     description:
-      "ALSI Global delivers reliable cargo shipping and logistics services from Qatar to Jordan, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing across Oman, UAE, Qatar, and Saudi Arabia.",
     url: "https://www.alsiglobal.com/courier-and-cargo-services-from-qatar-to-jordan",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "International Cargo & Logistics Services from Qatar to Jordan | ALSI",
+    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
     description:
-      "ALSI Global delivers reliable cargo shipping and logistics services from Qatar to Jordan, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
     images: ["/images/og-preview.jpg"],
   },
 };
@@ -39,4 +36,5 @@ export const metadata = {
 export default function Page() {
   return <QatarToJordan />;
 }
+
 
