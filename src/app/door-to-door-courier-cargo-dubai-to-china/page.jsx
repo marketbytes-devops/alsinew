@@ -1,21 +1,24 @@
 import DubaiToChina from "@/views/LandingPage/DubaiToChina";
+import dubaiToChinaData from "@/views/LandingPage/dubaiToChinaData.js";
 
 export const metadata = {
-  title: "DubaiToChina | ALSI Global",
-  description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+  title: {
+    absolute: dubaiToChinaData.meta.title,
+  },
+  description: dubaiToChinaData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-cargo-dubai-to-china",
   },
   openGraph: {
-    title: "DubaiToChina | ALSI Global",
-    description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+    title: dubaiToChinaData.meta.title,
+    description: dubaiToChinaData.meta.description,
     url: "https://www.alsiglobal.com/door-to-door-courier-cargo-dubai-to-china",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "DubaiToChina | ALSI Global",
-    description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+    title: dubaiToChinaData.meta.title,
+    description: dubaiToChinaData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

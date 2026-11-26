@@ -1,24 +1,24 @@
 import QatarToBeninCargo from "@/views/LandingPage/QatarToBeninCargo";
+import QatarToBeninCargoData from "@/views/LandingPage/QatarToBeninCargoData.js";
 
 export const metadata = {
-  title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-  description:
-    "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
+  title: {
+    absolute: QatarToBeninCargoData.meta.title,
+  },
+  description: QatarToBeninCargoData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/commercial-cargo-logistics-services-qatar-to-benin",
   },
   openGraph: {
-    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-    description:
-      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing across Oman, UAE, Qatar, and Saudi Arabia.",
+    title: QatarToBeninCargoData.meta.title,
+    description: QatarToBeninCargoData.meta.description,
     url: "https://www.alsiglobal.com/commercial-cargo-logistics-services-qatar-to-benin",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-    description:
-      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
+    title: QatarToBeninCargoData.meta.title,
+    description: QatarToBeninCargoData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

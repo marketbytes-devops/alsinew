@@ -1,24 +1,24 @@
 import OmanToJapan from "@/views/LandingPage/OmanToJapan";
+import omanToJapanData from "@/views/LandingPage/omanToJapanData.js";
 
 export const metadata = {
-  title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-  description:
-    "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
+  title: {
+    absolute: omanToJapanData.meta.title,
+  },
+  description: omanToJapanData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-oman-japan",
   },
   openGraph: {
-    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-    description:
-      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing across Oman, UAE, Qatar, and Saudi Arabia.",
+    title: omanToJapanData.meta.title,
+    description: omanToJapanData.meta.description,
     url: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-oman-japan",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-    description:
-      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
+    title: omanToJapanData.meta.title,
+    description: omanToJapanData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

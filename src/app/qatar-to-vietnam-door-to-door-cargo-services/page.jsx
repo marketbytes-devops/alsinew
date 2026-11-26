@@ -1,24 +1,24 @@
 import QatarToVietnam from "@/views/LandingPage/QatarToVietnam";
+import QatarToVietnamData from "@/views/LandingPage/QatarToVietnamData.js";
 
 export const metadata = {
-  title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-  description:
-    "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
+  title: {
+    absolute: QatarToVietnamData.meta.title,
+  },
+  description: QatarToVietnamData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/qatar-to-vietnam-door-to-door-cargo-services",
   },
   openGraph: {
-    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-    description:
-      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing across Oman, UAE, Qatar, and Saudi Arabia.",
+    title: QatarToVietnamData.meta.title,
+    description: QatarToVietnamData.meta.description,
     url: "https://www.alsiglobal.com/qatar-to-vietnam-door-to-door-cargo-services",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-    description:
-      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
+    title: QatarToVietnamData.meta.title,
+    description: QatarToVietnamData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

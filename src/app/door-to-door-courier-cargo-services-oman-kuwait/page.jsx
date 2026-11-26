@@ -1,24 +1,24 @@
 import Kuwait from "@/views/LandingPage/Kuwait";
+import kuwaitData from "@/views/LandingPage/kuwaitData.js";
 
 export const metadata = {
-  title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-  description:
-    "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
+  title: {
+    absolute: kuwaitData.meta.title,
+  },
+  description: kuwaitData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-oman-kuwait",
   },
   openGraph: {
-    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-    description:
-      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing across Oman, UAE, Qatar, and Saudi Arabia.",
+    title: kuwaitData.meta.title,
+    description: kuwaitData.meta.description,
     url: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-oman-kuwait",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-    description:
-      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
+    title: kuwaitData.meta.title,
+    description: kuwaitData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

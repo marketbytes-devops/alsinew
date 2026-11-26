@@ -1,21 +1,24 @@
 import QatarToIraq from "@/views/LandingPage/QatarToIraq";
+import QatarToIraqData from "@/views/LandingPage/QatarToIraqData.js";
 
 export const metadata = {
-  title: "QatarToIraq | ALSI Global",
-  description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+  title: {
+    absolute: QatarToIraqData.meta.title,
+  },
+  description: QatarToIraqData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/qatar-to-iraq-door-to-door-cargo-services",
   },
   openGraph: {
-    title: "QatarToIraq | ALSI Global",
-    description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+    title: QatarToIraqData.meta.title,
+    description: QatarToIraqData.meta.description,
     url: "https://www.alsiglobal.com/qatar-to-iraq-door-to-door-cargo-services",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "QatarToIraq | ALSI Global",
-    description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+    title: QatarToIraqData.meta.title,
+    description: QatarToIraqData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

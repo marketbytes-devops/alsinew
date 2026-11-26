@@ -1,21 +1,24 @@
 import QatarToBotswana from "@/views/LandingPage/QatarToBotswana";
+import QatarToBotswanaData from "@/views/LandingPage/QatarToBotswanaData.js";
 
 export const metadata = {
-  title: "QatarToBotswana | ALSI Global",
-  description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+  title: {
+    absolute: QatarToBotswanaData.meta.title,
+  },
+  description: QatarToBotswanaData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-and-cargo-services-from-qatar-to-botswana",
   },
   openGraph: {
-    title: "QatarToBotswana | ALSI Global",
-    description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+    title: QatarToBotswanaData.meta.title,
+    description: QatarToBotswanaData.meta.description,
     url: "https://www.alsiglobal.com/door-to-door-courier-and-cargo-services-from-qatar-to-botswana",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "QatarToBotswana | ALSI Global",
-    description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+    title: QatarToBotswanaData.meta.title,
+    description: QatarToBotswanaData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

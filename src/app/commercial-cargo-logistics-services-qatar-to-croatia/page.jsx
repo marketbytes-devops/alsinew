@@ -1,24 +1,24 @@
 import QatarToCroatiaCargo from "@/views/LandingPage/QatarToCroatiaCargo";
+import QatarToCroatiaCargoData from "@/views/LandingPage/QatarToCroatiaCargoData.js";
 
 export const metadata = {
-  title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-  description:
-    "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
+  title: {
+    absolute: QatarToCroatiaCargoData.meta.title,
+  },
+  description: QatarToCroatiaCargoData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/commercial-cargo-logistics-services-qatar-to-croatia",
   },
   openGraph: {
-    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-    description:
-      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing across Oman, UAE, Qatar, and Saudi Arabia.",
+    title: QatarToCroatiaCargoData.meta.title,
+    description: QatarToCroatiaCargoData.meta.description,
     url: "https://www.alsiglobal.com/commercial-cargo-logistics-services-qatar-to-croatia",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-    description:
-      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
+    title: QatarToCroatiaCargoData.meta.title,
+    description: QatarToCroatiaCargoData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

@@ -1,31 +1,24 @@
 import Italy from "@/views/LandingPage/Italy";
+import italyData from "@/views/LandingPage/italyData.js";
 
 export const metadata = {
-  title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-  description:
-    "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
-  keywords: [
-    "cargo shipping Qatar to Italy",
-    "cargo services Qatar to Italy",
-    "freight forwarding Qatar to Italy",
-    "sea freight Qatar to Italy",
-    "air freight Qatar to Italy",
-  ],
+  title: {
+    absolute: italyData.meta.title,
+  },
+  description: italyData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-qatar-italy",
   },
   openGraph: {
-    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-    description:
-      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing across Oman, UAE, Qatar, and Saudi Arabia.",
+    title: italyData.meta.title,
+    description: italyData.meta.description,
     url: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-qatar-italy",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-    description:
-      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
+    title: italyData.meta.title,
+    description: italyData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

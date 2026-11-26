@@ -1,24 +1,24 @@
 import QatarToIreland from "@/views/LandingPage/QatarToIreland";
+import QatarToIrelandData from "@/views/LandingPage/QatarToIrelandData.js";
 
 export const metadata = {
-  title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-  description:
-    "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
+  title: {
+    absolute: QatarToIrelandData.meta.title,
+  },
+  description: QatarToIrelandData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/qatar-to-ireland-door-to-door-cargo-services",
   },
   openGraph: {
-    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-    description:
-      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing across Oman, UAE, Qatar, and Saudi Arabia.",
+    title: QatarToIrelandData.meta.title,
+    description: QatarToIrelandData.meta.description,
     url: "https://www.alsiglobal.com/qatar-to-ireland-door-to-door-cargo-services",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
-    description:
-      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
+    title: QatarToIrelandData.meta.title,
+    description: QatarToIrelandData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

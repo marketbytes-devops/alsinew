@@ -1,19 +1,20 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 import Banner from "../../components/UiComponents/Banner";
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
 
-import landingImage from "../../assets/images/Landing/qatarToBotswana/banner.webp";
 
-import reliableCargoImg from "../../assets/images/Landing/commonimages/Comprehensive Cargo Shipping.webp";
-import freightForwardingImg from "../../assets/images/Landing/commonimages/Freight Forwarding.webp";
-import airFreightImg from "../../assets/images/Landing/commonimages/Air Freight Services.webp";
-import seaFreightImg from "../../assets/images/Landing/commonimages/Sea Freight Services.webp";
-import commercialCargoImg from "../../assets/images/Landing/commonimages/Commercial Cargo.webp";
-import projectCargoImg from "../../assets/images/Landing/commonimages/Project Cargo.webp";
+const landingImage = "/assets/banner2.webp";
+const reliableCargoImg = "/assets/Comprehensive Cargo Shipping.webp";
+const airFreightImg = "/assets/Air Freight Services.webp";
+const seaFreightImg = "/assets/Sea Freight Services.webp";
+const commercialCargoImg = "/assets/Commercial Cargo.webp";
+const projectCargoImg = "/assets/Project Cargo.webp";
+const freightForwardingImg = "/assets/Freight Forwarding.webp";
+
 import QatarToBotswanaData from "./QatarToBotswanaData.js";
 
 const QatarToBotswana = () => {
@@ -35,6 +36,41 @@ const QatarToBotswana = () => {
     const [activeIndex, useStateIndex] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
+    useEffect(() => {
+        const applyMeta = () => {
+            if (meta?.title) {
+                document.title = meta.title;
+            }
+            if (meta?.description) {
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute("content", meta.description);
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute("content", meta.description);
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute("content", meta.description);
+            }
+            if (meta?.title) {
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute("content", meta.title);
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute("content", meta.title);
+            }
+        };
+
+        applyMeta();
+        const t1 = setTimeout(applyMeta, 50);
+        const t2 = setTimeout(applyMeta, 200);
+        const t3 = setTimeout(applyMeta, 800);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+        };
+    }, [meta]);
+
+
+
     const toggleAccordion = (index) => {
         useStateIndex(activeIndex === index ? null : index);
     };
@@ -44,9 +80,9 @@ const QatarToBotswana = () => {
 
     return (
         <>
-            
-
-            {/* Banner Section */}
+            <title>{meta?.title}</title>
+            <meta name="description" content={meta?.description} />
+{/* Banner Section */}
             <Banner bgImage={landingImage} title={hero.title} bgImageAlt={reliableCargo.imageAlt} />
 
             {/* Hero Section: Sub-header Block (Dark Blue Background) */}

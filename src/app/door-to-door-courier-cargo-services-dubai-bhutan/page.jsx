@@ -1,21 +1,24 @@
 import DubaiToBhutan from "@/views/LandingPage/DubaiToBhutan";
+import DubaiToBhutanData from "@/views/LandingPage/dubaiToBhutanData.js";
 
 export const metadata = {
-  title: "DubaiToBhutan | ALSI Global",
-  description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+  title: {
+    absolute: DubaiToBhutanData.meta.title,
+  },
+  description: DubaiToBhutanData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-dubai-bhutan",
   },
   openGraph: {
-    title: "DubaiToBhutan | ALSI Global",
-    description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+    title: DubaiToBhutanData.meta.title,
+    description: DubaiToBhutanData.meta.description,
     url: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-dubai-bhutan",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "DubaiToBhutan | ALSI Global",
-    description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+    title: DubaiToBhutanData.meta.title,
+    description: DubaiToBhutanData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };
