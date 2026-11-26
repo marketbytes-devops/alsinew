@@ -1,21 +1,24 @@
 import QatarToBeninCargo from "@/views/LandingPage/QatarToBeninCargo";
 
 export const metadata = {
-  title: "Commercial Cargo Services from Qatar to Benin | ALSI Global",
-  description: "Reliable commercial cargo and logistics services from Qatar to Benin. Air freight, sea freight, FCL/LCL shipping, project cargo, customs support & delivery.",
+  title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+  description:
+    "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
   alternates: {
     canonical: "https://www.alsiglobal.com/commercial-cargo-logistics-services-qatar-to-benin",
   },
   openGraph: {
-    title: "Commercial Cargo Services from Qatar to Benin | ALSI Global",
-    description: "Reliable commercial cargo and logistics services from Qatar to Benin. Air freight, sea freight, FCL/LCL shipping, project cargo, customs support & delivery.",
+    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+    description:
+      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing across Oman, UAE, Qatar, and Saudi Arabia.",
     url: "https://www.alsiglobal.com/commercial-cargo-logistics-services-qatar-to-benin",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Commercial Cargo Services from Qatar to Benin | ALSI Global",
-    description: "Reliable commercial cargo and logistics services from Qatar to Benin. Air freight, sea freight, FCL/LCL shipping, project cargo, customs support & delivery.",
+    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+    description:
+      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
     images: ["/images/og-preview.jpg"],
   },
 };

@@ -1,21 +1,24 @@
 import CommercialCargoQatarToCaboVerde from "@/views/LandingPage/CommercialCargoQatarToCaboVerde";
 
 export const metadata = {
-  title: "Cargo Shipping and Logistics Services from Qatar to Cabo Verde",
-  description: "Cargo and logistics services from Qatar to Cabo Verde, including air freight, sea freight, FCL/LCL shipping, customs support and final delivery.",
+  title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+  description:
+    "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
   alternates: {
     canonical: "https://www.alsiglobal.com/commercial-cargo-qatar-to-cabo-verde",
   },
   openGraph: {
-    title: "Cargo Shipping and Logistics Services from Qatar to Cabo Verde",
-    description: "Cargo and logistics services from Qatar to Cabo Verde, including air freight, sea freight, FCL/LCL shipping, customs support and final delivery.",
+    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+    description:
+      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing across Oman, UAE, Qatar, and Saudi Arabia.",
     url: "https://www.alsiglobal.com/commercial-cargo-qatar-to-cabo-verde",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cargo Shipping and Logistics Services from Qatar to Cabo Verde",
-    description: "Cargo and logistics services from Qatar to Cabo Verde, including air freight, sea freight, FCL/LCL shipping, customs support and final delivery.",
+    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+    description:
+      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
     images: ["/images/og-preview.jpg"],
   },
 };

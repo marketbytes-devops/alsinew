@@ -1,21 +1,24 @@
 import OmanToGermanyCargo from "@/views/LandingPage/OmanToGermanyCargo";
 
 export const metadata = {
-  title: "Cargo Shipping & Logistics Services from Oman to Germany | ALSI Global",
-  description: "ALSI Global provides reliable cargo shipping and logistics services from Oman to Germany, offering customized solutions for commercial, industrial, oversized, and project cargo.",
+  title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+  description:
+    "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-and-cargo-services-oman-germany",
   },
   openGraph: {
-    title: "Cargo Shipping & Logistics Services from Oman to Germany | ALSI Global",
-    description: "ALSI Global provides reliable cargo shipping and logistics services from Oman to Germany, offering customized solutions for commercial, industrial, oversized, and project cargo.",
+    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+    description:
+      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing across Oman, UAE, Qatar, and Saudi Arabia.",
     url: "https://www.alsiglobal.com/door-to-door-courier-and-cargo-services-oman-germany",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cargo Shipping & Logistics Services from Oman to Germany | ALSI Global",
-    description: "ALSI Global provides reliable cargo shipping and logistics services from Oman to Germany, offering customized solutions for commercial, industrial, oversized, and project cargo.",
+    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+    description:
+      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
     images: ["/images/og-preview.jpg"],
   },
 };

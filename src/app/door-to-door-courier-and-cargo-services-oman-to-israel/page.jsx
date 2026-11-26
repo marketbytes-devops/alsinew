@@ -1,21 +1,24 @@
 import Israel from "@/views/LandingPage/Israel";
 
 export const metadata = {
-  title: "International Cargo & Logistics Services from Oman to Israel | ALSI",
-  description: "ALSI Global provides dependable cargo shipping and logistics services from Oman to Israel, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+  title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+  description:
+    "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-and-cargo-services-oman-to-israel",
   },
   openGraph: {
-    title: "International Cargo & Logistics Services from Oman to Israel | ALSI",
-    description: "ALSI Global provides dependable cargo shipping and logistics services from Oman to Israel, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+    description:
+      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing across Oman, UAE, Qatar, and Saudi Arabia.",
     url: "https://www.alsiglobal.com/door-to-door-courier-and-cargo-services-oman-to-israel",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "International Cargo & Logistics Services from Oman to Israel | ALSI",
-    description: "ALSI Global provides dependable cargo shipping and logistics services from Oman to Israel, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+    description:
+      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
     images: ["/images/og-preview.jpg"],
   },
 };

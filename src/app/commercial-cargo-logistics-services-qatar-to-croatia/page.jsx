@@ -1,21 +1,24 @@
 import QatarToCroatiaCargo from "@/views/LandingPage/QatarToCroatiaCargo";
 
 export const metadata = {
-  title: "Commercial Cargo Services from Qatar to Croatia | ALSI Global",
-  description: "Reliable commercial cargo and logistics services from Qatar to Croatia. Air freight, sea freight, FCL/LCL, project cargo, customs support and delivery.",
+  title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+  description:
+    "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
   alternates: {
     canonical: "https://www.alsiglobal.com/commercial-cargo-logistics-services-qatar-to-croatia",
   },
   openGraph: {
-    title: "Commercial Cargo Services from Qatar to Croatia | ALSI Global",
-    description: "Reliable commercial cargo and logistics services from Qatar to Croatia. Air freight, sea freight, FCL/LCL, project cargo, customs support and delivery.",
+    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+    description:
+      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing across Oman, UAE, Qatar, and Saudi Arabia.",
     url: "https://www.alsiglobal.com/commercial-cargo-logistics-services-qatar-to-croatia",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Commercial Cargo Services from Qatar to Croatia | ALSI Global",
-    description: "Reliable commercial cargo and logistics services from Qatar to Croatia. Air freight, sea freight, FCL/LCL, project cargo, customs support and delivery.",
+    title: "ALSI Global LLC - Comprehensive Logistics Solutions",
+    description:
+      "ALSI Global LLC: Your trusted partner for reliable, efficient, and seamless logistics services including customs clearance, freight forwarding, and warehousing.",
     images: ["/images/og-preview.jpg"],
   },
 };
