@@ -48,7 +48,7 @@ const Thailand = () => {
             
 
             {/* Banner Section */}
-            <Banner bgImage={landingImage} title={hero.title} bgImageAlt="World cargo map showing global shipping routes for cargo shipping Qatar to Thailand" />
+            <Banner bgImage={landingImage} title={hero.title} bgImageAlt={reliableCargo.imageAlt} />
 
             {/* Hero Section: Sub-header Block (Dark Blue Background) */}
             <section className="relative w-full bg-[#125194] text-white py-12 sm:py-16 border-b border-white/10">
@@ -98,7 +98,7 @@ const Thailand = () => {
                         <div className="flex items-center justify-center">
                             <img
                                 src={courierImage?.src || courierImage}
-                                alt="Aerial view of a cargo container ship at sea for cargo shipping Qatar to Thailand"
+                                alt={reliableCargo.imageAlt}
                                 className="w-full h-auto max-h-[500px] object-cover rounded-2xl shadow-xl border border-gray-100"
                             />
                         </div>
@@ -144,7 +144,7 @@ const Thailand = () => {
                         <div className="flex items-center justify-center">
                             <img
                                 src={deliveryImg?.src || deliveryImg}
-                                alt="Air freight cargo plane on the runway at dusk for cargo shipping Qatar to Thailand"
+                                alt={airFreight.imageAlt}
                                 className="w-full h-auto max-h-[450px] object-cover rounded-2xl shadow-xl border border-gray-100"
                             />
                         </div>
@@ -159,7 +159,7 @@ const Thailand = () => {
                         <div className="flex items-center justify-center order-2 lg:order-1">
                             <img
                                 src={serveImg?.src || serveImg}
-                                alt="Large container ship sailing on ocean waves for cargo shipping Qatar to Thailand"
+                                alt={seaFreight.imageAlt}
                                 className="w-full h-auto max-h-[450px] object-cover rounded-2xl shadow-xl border border-gray-100"
                             />
                         </div>
@@ -225,7 +225,7 @@ const Thailand = () => {
                         <div className="flex items-center justify-center">
                             <img
                                 src={handlingImg?.src || handlingImg}
-                                alt="Port terminal hub with safety engineers managing cargo shipping Qatar to Thailand"
+                                alt={commercialCargo.imageAlt}
                                 className="w-full h-auto max-h-[450px] object-cover rounded-2xl shadow-xl border border-gray-100"
                             />
                         </div>
@@ -240,7 +240,7 @@ const Thailand = () => {
                         <div className="flex items-center justify-center order-2 lg:order-1">
                             <img
                                 src={projectImg?.src || projectImg}
-                                alt="Heavy lift transporter trailer carrying project cargo shipping Qatar to Thailand"
+                                alt={projectCargo.imageAlt}
                                 className="w-full h-auto max-h-[450px] object-cover rounded-2xl shadow-xl border border-gray-100"
                             />
                         </div>
@@ -307,7 +307,7 @@ const Thailand = () => {
                         <div className="flex items-center justify-center">
                             <img
                                 src={expertImg?.src || expertImg}
-                                alt="Customs officer inspecting cargo shipments for cargo shipping Qatar to Thailand"
+                                alt={freightForwarding.imageAlt}
                                 className="w-full h-auto max-h-[450px] object-cover rounded-2xl shadow-xl border border-gray-100"
                             />
                         </div>
