@@ -1,19 +1,19 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 import Banner from "../../components/UiComponents/Banner";
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
 
-// Main images
-import landingImage from "../../assets/images/Landing/Philippines/banner-qatar-to-philippines.webp";
-import courierImage from "../../assets/images/Landing/Philippines/comprehensive-cargo-shipping-qatar-to-philippines.webp";
-import deliveryImg from "../../assets/images/Landing/Philippines/air-freight-services-qatar-to-philippines.webp";
-import expertImg from "../../assets/images/Landing/Philippines/freight-forwarding-qatar-to-philippines.webp";
-import handlingImg from "../../assets/images/Landing/Philippines/commercial-cargo-qatar-to-philippines.webp";
-import projectImg from "../../assets/images/Landing/Philippines/project-cargo-qatar-to-philippines.webp";
-import serveImg from "../../assets/images/Landing/Philippines/sea-freight-services-qatar-to-philippines.webp";
+// Main images matching original site
+const landingImage = "/assets/banner2.webp";
+const courierImage = "/assets/courier2.webp";
+const deliveryImg = "/assets/delivery2.webp";
+const expertImg = "/assets/expert2.webp";
+const handlingImg = "/assets/handling2.webp";
+const projectImg = "/assets/project.webp";
+const serveImg = "/assets/serve.webp";
 
 import philippinesData from "./philippinesData.js";
 
@@ -35,6 +35,36 @@ const Philippines = () => {
 
     const [activeIndex, setActiveIndex] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
+
+    useEffect(() => {
+        if (meta?.title) {
+            document.title = meta.title;
+        }
+        if (meta?.description) {
+            const desc = document.querySelector('meta[name="description"]');
+            if (desc) {
+                desc.setAttribute("content", meta.description);
+            }
+            const ogDesc = document.querySelector('meta[property="og:description"]');
+            if (ogDesc) {
+                ogDesc.setAttribute("content", meta.description);
+            }
+            const twDesc = document.querySelector('meta[name="twitter:description"]');
+            if (twDesc) {
+                twDesc.setAttribute("content", meta.description);
+            }
+        }
+        if (meta?.title) {
+            const ogTitle = document.querySelector('meta[property="og:title"]');
+            if (ogTitle) {
+                ogTitle.setAttribute("content", meta.title);
+            }
+            const twTitle = document.querySelector('meta[name="twitter:title"]');
+            if (twTitle) {
+                twTitle.setAttribute("content", meta.title);
+            }
+        }
+    }, [meta]);
 
     const toggleAccordion = (index) => {
         setActiveIndex(activeIndex === index ? null : index);
