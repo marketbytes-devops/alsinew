@@ -1,5 +1,5 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
@@ -7,25 +7,25 @@ import Banner from "../../components/UiComponents/Banner";
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
 
 // Main images
-import landingImage from "../../assets/images/Landing/Turkey/banner-turkey.webp";
-import courierImage from "../../assets/images/Landing/Turkey/courier-turkey.webp";
-import pickupImg from "../../assets/images/Landing/Turkey/packing-turkey.webp";
-import deliveryImg from "../../assets/images/Landing/Turkey/delivery-turkey.webp";
-import expertImg from "../../assets/images/Landing/Turkey/expert-turkey.webp";
-import handlingImg from "../../assets/images/Landing/Turkey/handling-turkey.webp";
-import projectImg from "../../assets/images/Landing/Turkey/project-turkey.webp";
-import serveImg from "../../assets/images/Landing/Turkey/serve-turkey.webp";
-import accordianImg from "../../assets/images/Landing/Turkey/accordian-turkey.webp";
+const landingImage = "/assets/banner-turkey.webp";
+const courierImage = "/assets/courier-turkey.webp";
+const pickupImg = "/assets/packing-turkey.webp";
+const deliveryImg = "/assets/delivery-turkey.webp";
+const expertImg = "/assets/expert-turkey.webp";
+const handlingImg = "/assets/handling-turkey.webp";
+const projectImg = "/assets/project-turkey.webp";
+const serveImg = "/assets/serve-turkey.webp";
+const accordianImg = "/assets/accordian-turkey.webp";
 
 // Alternative images imported to be bundled in case they are referenced
-import landingImageAlt from "../../assets/images/Landing/Turkey/banner-turkey-alt.webp";
-import courierImageAlt from "../../assets/images/Landing/Turkey/courier-turkey-alt.webp";
-import pickupImgAlt from "../../assets/images/Landing/Turkey/packing-turkey-alt.webp";
-import deliveryImgAlt from "../../assets/images/Landing/Turkey/delivery-turkey-alt.webp";
-import expertImgAlt from "../../assets/images/Landing/Turkey/expert-turkey-alt.webp";
-import handlingImgAlt from "../../assets/images/Landing/Turkey/handling-turkey-alt.webp";
-import serveImgAlt from "../../assets/images/Landing/Turkey/serve-turkey-alt.webp";
-import accordianImgAlt from "../../assets/images/Landing/Turkey/accordian-turkey-alt.webp";
+const landingImageAlt = "/assets/banner-turkey-alt.webp";
+const courierImageAlt = "/assets/courier-turkey-alt.webp";
+const pickupImgAlt = "/assets/packing-turkey-alt.webp";
+const deliveryImgAlt = "/assets/delivery-turkey-alt.webp";
+const expertImgAlt = "/assets/expert-turkey-alt.webp";
+const handlingImgAlt = "/assets/handling-turkey-alt.webp";
+const serveImgAlt = "/assets/serve-turkey-alt.webp";
+const accordianImgAlt = "/assets/accordian-turkey-alt.webp";
 
 import turkeyData from "./turkeyData.js";
 
@@ -48,6 +48,40 @@ const Turkey = () => {
     const [activeIndex, useStateIndex] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
+    
+    useEffect(() => {
+        const applyMeta = () => {
+            if (meta?.title) {
+                document.title = meta.title;
+            }
+            if (meta?.description) {
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute("content", meta.description);
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute("content", meta.description);
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute("content", meta.description);
+            }
+            if (meta?.title) {
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute("content", meta.title);
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute("content", meta.title);
+            }
+        };
+
+        applyMeta();
+        const t1 = setTimeout(applyMeta, 50);
+        const t2 = setTimeout(applyMeta, 200);
+        const t3 = setTimeout(applyMeta, 800);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+        };
+    }, [meta]);
+
     const toggleAccordion = (index) => {
         useStateIndex(activeIndex === index ? null : index);
     };
@@ -57,6 +91,8 @@ const Turkey = () => {
 
     return (
         <>
+            <title>{meta?.title}</title>
+            <meta name="description" content={meta?.description} />
             
 
             {/* Banner Section */}

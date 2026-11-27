@@ -1,21 +1,24 @@
 import France from "@/views/LandingPage/France";
+import franceData from "@/views/LandingPage/franceData.js";
 
 export const metadata = {
-  title: "International Cargo & Logistics Services from Saudi to France | ALSI",
-  description: "ALSI Global delivers reliable cargo shipping and logistics services from Saudi to France, providing sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+  title: {
+    absolute: franceData.meta.title,
+  },
+  description: franceData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-saudi-france",
   },
   openGraph: {
-    title: "International Cargo & Logistics Services from Saudi to France | ALSI",
-    description: "ALSI Global delivers reliable cargo shipping and logistics services from Saudi to France, providing sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: franceData.meta.title,
+    description: franceData.meta.description,
     url: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-saudi-france",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "International Cargo & Logistics Services from Saudi to France | ALSI",
-    description: "ALSI Global delivers reliable cargo shipping and logistics services from Saudi to France, providing sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: franceData.meta.title,
+    description: franceData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

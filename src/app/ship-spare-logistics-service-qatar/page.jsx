@@ -1,21 +1,24 @@
 import ShipSpareLogisticsQatar from "@/views/LandingPage/ShipSpareLogisticsQatar";
+import ShipSpareLogisticsQatarData from "@/views/LandingPage/ShipSpareLogisticsQatarData.js";
 
 export const metadata = {
-  title: "Ship Spare Logistics service in Qatar | ALSI",
-  description: "Reliable ship spare logistics service in Qatar with customs clearance, freight, storage, and vessel delivery support. Get a quote.",
+  title: {
+    absolute: ShipSpareLogisticsQatarData.meta.title,
+  },
+  description: ShipSpareLogisticsQatarData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/ship-spare-logistics-service-qatar",
   },
   openGraph: {
-    title: "Ship Spare Logistics service in Qatar | ALSI",
-    description: "Reliable ship spare logistics service in Qatar with customs clearance, freight, storage, and vessel delivery support. Get a quote.",
+    title: ShipSpareLogisticsQatarData.meta.title,
+    description: ShipSpareLogisticsQatarData.meta.description,
     url: "https://www.alsiglobal.com/ship-spare-logistics-service-qatar",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ship Spare Logistics service in Qatar | ALSI",
-    description: "Reliable ship spare logistics service in Qatar with customs clearance, freight, storage, and vessel delivery support. Get a quote.",
+    title: ShipSpareLogisticsQatarData.meta.title,
+    description: ShipSpareLogisticsQatarData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

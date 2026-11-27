@@ -1,21 +1,24 @@
 import SaudiToChina from "@/views/LandingPage/SaudiToChina";
+import SaudiToChinaData from "@/views/LandingPage/SaudiToChinaData.js";
 
 export const metadata = {
-  title: "International Cargo & Logistics Services from Saudi to China | ALSI",
-  description: "ALSI Global provides trusted cargo shipping and logistics services from Saudi to China, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+  title: {
+    absolute: SaudiToChinaData.meta.title,
+  },
+  description: SaudiToChinaData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-cargo-saudi-to-china",
   },
   openGraph: {
-    title: "International Cargo & Logistics Services from Saudi to China | ALSI",
-    description: "ALSI Global provides trusted cargo shipping and logistics services from Saudi to China, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: SaudiToChinaData.meta.title,
+    description: SaudiToChinaData.meta.description,
     url: "https://www.alsiglobal.com/door-to-door-courier-cargo-saudi-to-china",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "International Cargo & Logistics Services from Saudi to China | ALSI",
-    description: "ALSI Global provides trusted cargo shipping and logistics services from Saudi to China, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: SaudiToChinaData.meta.title,
+    description: SaudiToChinaData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

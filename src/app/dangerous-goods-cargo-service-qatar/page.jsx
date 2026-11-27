@@ -1,21 +1,24 @@
 import DangerousGoodsCargoQatar from "@/views/LandingPage/DangerousGoodsCargoQatar";
+import DangerousGoodsCargoQatarData from "@/views/LandingPage/DangerousGoodsCargoQatarData.js";
 
 export const metadata = {
-  title: "Dangerous Goods cargo service in Qatar | ALSI",
-  description: "Dangerous Goods cargo service in Qatar for chemicals, batteries, and hazmat with compliant DG handling, documentation, and freight support.",
+  title: {
+    absolute: DangerousGoodsCargoQatarData.meta.title,
+  },
+  description: DangerousGoodsCargoQatarData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/dangerous-goods-cargo-service-qatar",
   },
   openGraph: {
-    title: "Dangerous Goods cargo service in Qatar | ALSI",
-    description: "Dangerous Goods cargo service in Qatar for chemicals, batteries, and hazmat with compliant DG handling, documentation, and freight support.",
+    title: DangerousGoodsCargoQatarData.meta.title,
+    description: DangerousGoodsCargoQatarData.meta.description,
     url: "https://www.alsiglobal.com/dangerous-goods-cargo-service-qatar",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dangerous Goods cargo service in Qatar | ALSI",
-    description: "Dangerous Goods cargo service in Qatar for chemicals, batteries, and hazmat with compliant DG handling, documentation, and freight support.",
+    title: DangerousGoodsCargoQatarData.meta.title,
+    description: DangerousGoodsCargoQatarData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

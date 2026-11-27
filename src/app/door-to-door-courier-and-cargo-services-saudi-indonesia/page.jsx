@@ -1,21 +1,24 @@
 import Indonesia from "@/views/LandingPage/Indonesia";
+import indonesiaData from "@/views/LandingPage/indonesiaData.js";
 
 export const metadata = {
-  title: "International Cargo & Logistics Services from Saudi to Indonesia | ALSI",
-  description: "ALSI Global delivers professional cargo shipping and logistics services from Saudi to Indonesia, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+  title: {
+    absolute: indonesiaData.meta.title,
+  },
+  description: indonesiaData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-and-cargo-services-saudi-indonesia",
   },
   openGraph: {
-    title: "International Cargo & Logistics Services from Saudi to Indonesia | ALSI",
-    description: "ALSI Global delivers professional cargo shipping and logistics services from Saudi to Indonesia, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: indonesiaData.meta.title,
+    description: indonesiaData.meta.description,
     url: "https://www.alsiglobal.com/door-to-door-courier-and-cargo-services-saudi-indonesia",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "International Cargo & Logistics Services from Saudi to Indonesia | ALSI",
-    description: "ALSI Global delivers professional cargo shipping and logistics services from Saudi to Indonesia, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: indonesiaData.meta.title,
+    description: indonesiaData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };
@@ -23,4 +26,3 @@ export const metadata = {
 export default function Page() {
   return <Indonesia />;
 }
-

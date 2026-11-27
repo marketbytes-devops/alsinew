@@ -1,5 +1,5 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -12,9 +12,9 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
 
-import bannerImg from "../../assets/images/Landing/dangerous_goods/hero.webp";
-import professionalImg from "../../assets/images/Landing/dangerous_goods/what_is.webp";
-import whyChooseImg from "../../assets/images/Landing/commonimages/Comprehensive Cargo Shipping.webp";
+const bannerImg = "/assets/dangerous_goods_hero.webp";
+const professionalImg = "/assets/dangerous_goods_what_is.webp";
+const whyChooseImg = "/assets/Comprehensive Cargo Shipping.webp";
 
 import DangerousGoodsCargoQatarData from "./DangerousGoodsCargoQatarData.js";
 
@@ -61,8 +61,44 @@ const DangerousGoodsCargoQatar = () => {
     const [isPopupOpen, setIsPopupOpen] = useState(false);
     const [openFaq, setOpenFaq] = useState(0);
 
+    
+    useEffect(() => {
+        const applyMeta = () => {
+            if (meta?.title) {
+                document.title = meta.title;
+            }
+            if (meta?.description) {
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute("content", meta.description);
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute("content", meta.description);
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute("content", meta.description);
+            }
+            if (meta?.title) {
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute("content", meta.title);
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute("content", meta.title);
+            }
+        };
+
+        applyMeta();
+        const t1 = setTimeout(applyMeta, 50);
+        const t2 = setTimeout(applyMeta, 200);
+        const t3 = setTimeout(applyMeta, 800);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+        };
+    }, [meta]);
+
     return (
         <div className="min-h-screen font-sans bg-slate-50 text-slate-800">
+            <title>{meta?.title}</title>
+            <meta name="description" content={meta?.description} />
             
 
             {/* Custom Banner Section with Intro */}

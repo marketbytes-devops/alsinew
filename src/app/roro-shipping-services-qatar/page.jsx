@@ -1,21 +1,24 @@
 import RoRoShippingServicesQatar from "@/views/LandingPage/RoRoShippingServicesQatar";
+import RoRoShippingServicesQatarData from "@/views/LandingPage/RoRoShippingServicesQatarData.js";
 
 export const metadata = {
-  title: "RoRo Shipping Services in Qatar | ALSI Global",
-  description: "RoRo Shipping Services in Qatar for vehicles, machinery, and rolling cargo with booking, port handling, customs, and delivery support.",
+  title: {
+    absolute: RoRoShippingServicesQatarData.meta.title,
+  },
+  description: RoRoShippingServicesQatarData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/roro-shipping-services-qatar",
   },
   openGraph: {
-    title: "RoRo Shipping Services in Qatar | ALSI Global",
-    description: "RoRo Shipping Services in Qatar for vehicles, machinery, and rolling cargo with booking, port handling, customs, and delivery support.",
+    title: RoRoShippingServicesQatarData.meta.title,
+    description: RoRoShippingServicesQatarData.meta.description,
     url: "https://www.alsiglobal.com/roro-shipping-services-qatar",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "RoRo Shipping Services in Qatar | ALSI Global",
-    description: "RoRo Shipping Services in Qatar for vehicles, machinery, and rolling cargo with booking, port handling, customs, and delivery support.",
+    title: RoRoShippingServicesQatarData.meta.title,
+    description: RoRoShippingServicesQatarData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

@@ -1,21 +1,24 @@
 import Armenia from "@/views/LandingPage/Armenia";
+import armeniaData from "@/views/LandingPage/armeniaData.js";
 
 export const metadata = {
-  title: "International Cargo & Logistics Services from Saudi to Armenia | ALSI",
-  description: "ALSI Global offers trusted cargo shipping and logistics services from Saudi to Armenia, providing sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+  title: {
+    absolute: armeniaData.meta.title,
+  },
+  description: armeniaData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-saudi-armenia",
   },
   openGraph: {
-    title: "International Cargo & Logistics Services from Saudi to Armenia | ALSI",
-    description: "ALSI Global offers trusted cargo shipping and logistics services from Saudi to Armenia, providing sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: armeniaData.meta.title,
+    description: armeniaData.meta.description,
     url: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-saudi-armenia",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "International Cargo & Logistics Services from Saudi to Armenia | ALSI",
-    description: "ALSI Global offers trusted cargo shipping and logistics services from Saudi to Armenia, providing sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: armeniaData.meta.title,
+    description: armeniaData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

@@ -1,21 +1,24 @@
 import RoRoShippingServicesOman from "@/views/LandingPage/RoRoShippingServicesOman";
+import RoRoShippingServicesOmanData from "@/views/LandingPage/RoRoShippingServicesOmanData.js";
 
 export const metadata = {
-  title: "RORO Shipping, Vehicle & Heavy Equipment Transport Oman",
-  description: "Looking for RORO shipping services in Oman? Explore vehicle and heavy equipment shipping options, including potential routes from Sohar to the UAE.",
+  title: {
+    absolute: RoRoShippingServicesOmanData.meta.title,
+  },
+  description: RoRoShippingServicesOmanData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/roro-shipping-services-oman",
   },
   openGraph: {
-    title: "RORO Shipping, Vehicle & Heavy Equipment Transport Oman",
-    description: "Looking for RORO shipping services in Oman? Explore vehicle and heavy equipment shipping options, including potential routes from Sohar to the UAE.",
+    title: RoRoShippingServicesOmanData.meta.title,
+    description: RoRoShippingServicesOmanData.meta.description,
     url: "https://www.alsiglobal.com/roro-shipping-services-oman",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "RORO Shipping, Vehicle & Heavy Equipment Transport Oman",
-    description: "Looking for RORO shipping services in Oman? Explore vehicle and heavy equipment shipping options, including potential routes from Sohar to the UAE.",
+    title: RoRoShippingServicesOmanData.meta.title,
+    description: RoRoShippingServicesOmanData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

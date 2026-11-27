@@ -1,21 +1,24 @@
 import Kenya from "@/views/LandingPage/Kenya";
+import kenyaData from "@/views/LandingPage/kenyaData.js";
 
 export const metadata = {
-  title: "International Cargo & Logistics Services from Saudi to Kenya | ALSI",
-  description: "ALSI Global provides dependable cargo shipping and logistics services from Saudi to Kenya, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+  title: {
+    absolute: kenyaData.meta.title,
+  },
+  description: kenyaData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-saudi-kenya",
   },
   openGraph: {
-    title: "International Cargo & Logistics Services from Saudi to Kenya | ALSI",
-    description: "ALSI Global provides dependable cargo shipping and logistics services from Saudi to Kenya, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: kenyaData.meta.title,
+    description: kenyaData.meta.description,
     url: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-saudi-kenya",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "International Cargo & Logistics Services from Saudi to Kenya | ALSI",
-    description: "ALSI Global provides dependable cargo shipping and logistics services from Saudi to Kenya, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: kenyaData.meta.title,
+    description: kenyaData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

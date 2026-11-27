@@ -1,21 +1,24 @@
 import Turkey from "@/views/LandingPage/Turkey";
+import turkeyData from "@/views/LandingPage/turkeyData.js";
 
 export const metadata = {
-  title: "International Cargo & Logistics Services from Saudi to Turkey | ALSI",
-  description: "ALSI Global delivers reliable cargo shipping and logistics services from Saudi to Turkey, offering sea freight, air freight, customs clearance, freight forwarding, and project cargo solutions.",
+  title: {
+    absolute: turkeyData.meta.title,
+  },
+  description: turkeyData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/courier-and-cargo-services-saudi-to-turkey",
   },
   openGraph: {
-    title: "International Cargo & Logistics Services from Saudi to Turkey | ALSI",
-    description: "ALSI Global delivers reliable cargo shipping and logistics services from Saudi to Turkey, offering sea freight, air freight, customs clearance, freight forwarding, and project cargo solutions.",
+    title: turkeyData.meta.title,
+    description: turkeyData.meta.description,
     url: "https://www.alsiglobal.com/courier-and-cargo-services-saudi-to-turkey",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "International Cargo & Logistics Services from Saudi to Turkey | ALSI",
-    description: "ALSI Global delivers reliable cargo shipping and logistics services from Saudi to Turkey, offering sea freight, air freight, customs clearance, freight forwarding, and project cargo solutions.",
+    title: turkeyData.meta.title,
+    description: turkeyData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

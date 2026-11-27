@@ -1,21 +1,24 @@
 import DubaiToIndia from "@/views/LandingPage/DubaiToIndia";
+import DubaiToIndiaData from "@/views/LandingPage/DubaiToIndiaData.js";
 
 export const metadata = {
-  title: "International Cargo & Logistics Services from Dubai to India | ALSI",
-  description: "ALSI Global offers trusted cargo shipping and logistics services from Dubai to India, providing sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+  title: {
+    absolute: DubaiToIndiaData.meta.title,
+  },
+  description: DubaiToIndiaData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-cargo-dubai-to-india",
   },
   openGraph: {
-    title: "International Cargo & Logistics Services from Dubai to India | ALSI",
-    description: "ALSI Global offers trusted cargo shipping and logistics services from Dubai to India, providing sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: DubaiToIndiaData.meta.title,
+    description: DubaiToIndiaData.meta.description,
     url: "https://www.alsiglobal.com/door-to-door-courier-cargo-dubai-to-india",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "International Cargo & Logistics Services from Dubai to India | ALSI",
-    description: "ALSI Global offers trusted cargo shipping and logistics services from Dubai to India, providing sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: DubaiToIndiaData.meta.title,
+    description: DubaiToIndiaData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

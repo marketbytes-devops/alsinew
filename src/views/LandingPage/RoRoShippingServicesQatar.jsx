@@ -1,5 +1,5 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -9,11 +9,11 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
 
-import bannerImg from "../../assets/images/Landing/roro/hero.webp";
-import suitableCargoImg from "../../assets/images/Landing/roro/suitable_cargo.webp";
-import autoImg from "../../assets/images/Landing/roro/auto.webp";
-import constructionImg from "../../assets/images/Landing/roro/construction.webp";
-import oilgasImg from "../../assets/images/Landing/roro/oilgas.webp";
+const bannerImg = "/assets/roro_hero.webp";
+const suitableCargoImg = "/assets/suitable_cargo.webp";
+const autoImg = "/assets/auto.webp";
+const constructionImg = "/assets/roro_construction.webp";
+const oilgasImg = "/assets/oilgas.webp";
 
 import RoRoShippingServicesQatarData from "./RoRoShippingServicesQatarData.js";
 
@@ -48,12 +48,48 @@ const RoRoShippingServicesQatar = () => {
     const [isPopupOpen, setIsPopupOpen] = useState(false);
     const [openFaqIndex, setOpenFaqIndex] = useState(null);
 
+    
+    useEffect(() => {
+        const applyMeta = () => {
+            if (meta?.title) {
+                document.title = meta.title;
+            }
+            if (meta?.description) {
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute("content", meta.description);
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute("content", meta.description);
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute("content", meta.description);
+            }
+            if (meta?.title) {
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute("content", meta.title);
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute("content", meta.title);
+            }
+        };
+
+        applyMeta();
+        const t1 = setTimeout(applyMeta, 50);
+        const t2 = setTimeout(applyMeta, 200);
+        const t3 = setTimeout(applyMeta, 800);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+        };
+    }, [meta]);
+
     const toggleFaq = (index) => {
         setOpenFaqIndex(openFaqIndex === index ? null : index);
     };
 
     return (
         <div className="bg-white min-h-screen">
+            <title>{meta?.title}</title>
+            <meta name="description" content={meta?.description} />
             
 
             {/* Banner Section */}

@@ -1,21 +1,24 @@
 import AutomotiveLogisticsServicesOman from "@/views/LandingPage/AutomotiveLogisticsServicesOman";
+import AutomotiveLogisticsServicesOmanData from "@/views/LandingPage/AutomotiveLogisticsServicesOmanData.js";
 
 export const metadata = {
-  title: "Automotive Logistics Services in Oman | ALSI Global",
-  description: "Arrange vehicle and automotive cargo movement in Oman with ALSI Global. Explore road transport, RoRo shipping, freight forwarding and customs support.",
+  title: {
+    absolute: AutomotiveLogisticsServicesOmanData.meta.title,
+  },
+  description: AutomotiveLogisticsServicesOmanData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/automotive-logistics-services-oman",
   },
   openGraph: {
-    title: "Automotive Logistics Services in Oman | ALSI Global",
-    description: "Arrange vehicle and automotive cargo movement in Oman with ALSI Global. Explore road transport, RoRo shipping, freight forwarding and customs support.",
+    title: AutomotiveLogisticsServicesOmanData.meta.title,
+    description: AutomotiveLogisticsServicesOmanData.meta.description,
     url: "https://www.alsiglobal.com/automotive-logistics-services-oman",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Automotive Logistics Services in Oman | ALSI Global",
-    description: "Arrange vehicle and automotive cargo movement in Oman with ALSI Global. Explore road transport, RoRo shipping, freight forwarding and customs support.",
+    title: AutomotiveLogisticsServicesOmanData.meta.title,
+    description: AutomotiveLogisticsServicesOmanData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

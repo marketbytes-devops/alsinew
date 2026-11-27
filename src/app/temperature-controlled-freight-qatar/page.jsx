@@ -1,21 +1,24 @@
 import TemperatureControlledFreightQatar from "@/views/LandingPage/TemperatureControlledFreightQatar";
+import TemperatureControlledFreightQatarData from "@/views/LandingPage/TemperatureControlledFreightQatarData.js";
 
 export const metadata = {
-  title: "Temperature Controlled freight in Qatar | ALSI",
-  description: "Temperature controlled freight in Qatar for food, pharma, and perishables with monitored storage, reefer transport, and cold chain support.",
+  title: {
+    absolute: TemperatureControlledFreightQatarData.meta.title,
+  },
+  description: TemperatureControlledFreightQatarData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/temperature-controlled-freight-qatar",
   },
   openGraph: {
-    title: "Temperature Controlled freight in Qatar | ALSI",
-    description: "Temperature controlled freight in Qatar for food, pharma, and perishables with monitored storage, reefer transport, and cold chain support.",
+    title: TemperatureControlledFreightQatarData.meta.title,
+    description: TemperatureControlledFreightQatarData.meta.description,
     url: "https://www.alsiglobal.com/temperature-controlled-freight-qatar",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Temperature Controlled freight in Qatar | ALSI",
-    description: "Temperature controlled freight in Qatar for food, pharma, and perishables with monitored storage, reefer transport, and cold chain support.",
+    title: TemperatureControlledFreightQatarData.meta.title,
+    description: TemperatureControlledFreightQatarData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

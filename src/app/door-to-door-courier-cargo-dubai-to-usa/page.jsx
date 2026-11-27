@@ -1,21 +1,24 @@
 import DubaiToUsa from "@/views/LandingPage/DubaiToUsa";
+import DubaiToUsaData from "@/views/LandingPage/DubaiToUsaData.js";
 
 export const metadata = {
-  title: "Cargo Shipping & Logistics Services from Dubai to USA | ALSI Global",
-  description: "ALSI Global provides reliable cargo shipping and logistics services from Dubai to the USA, offering customized solutions for commercial, industrial, oversized, and project cargo.",
+  title: {
+    absolute: DubaiToUsaData.meta.title,
+  },
+  description: DubaiToUsaData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-cargo-dubai-to-usa",
   },
   openGraph: {
-    title: "Cargo Shipping & Logistics Services from Dubai to USA | ALSI Global",
-    description: "ALSI Global provides reliable cargo shipping and logistics services from Dubai to the USA, offering customized solutions for commercial, industrial, oversized, and project cargo.",
+    title: DubaiToUsaData.meta.title,
+    description: DubaiToUsaData.meta.description,
     url: "https://www.alsiglobal.com/door-to-door-courier-cargo-dubai-to-usa",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cargo Shipping & Logistics Services from Dubai to USA | ALSI Global",
-    description: "ALSI Global provides reliable cargo shipping and logistics services from Dubai to the USA, offering customized solutions for commercial, industrial, oversized, and project cargo.",
+    title: DubaiToUsaData.meta.title,
+    description: DubaiToUsaData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

@@ -1,21 +1,24 @@
 import SaudiToBolivia from "@/views/LandingPage/SaudiToBolivia";
+import saudiToBoliviaData from "@/views/LandingPage/saudiToBoliviaData.js";
 
 export const metadata = {
-  title: "International Cargo & Logistics Services from Saudi to Bolivia | ALSI",
-  description: "ALSI Global delivers professional cargo shipping and logistics services from Saudi to Bolivia, providing sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+  title: {
+    absolute: saudiToBoliviaData.meta.title,
+  },
+  description: saudiToBoliviaData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-saudi-bolivia",
   },
   openGraph: {
-    title: "International Cargo & Logistics Services from Saudi to Bolivia | ALSI",
-    description: "ALSI Global delivers professional cargo shipping and logistics services from Saudi to Bolivia, providing sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: saudiToBoliviaData.meta.title,
+    description: saudiToBoliviaData.meta.description,
     url: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-saudi-bolivia",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "International Cargo & Logistics Services from Saudi to Bolivia | ALSI",
-    description: "ALSI Global delivers professional cargo shipping and logistics services from Saudi to Bolivia, providing sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: saudiToBoliviaData.meta.title,
+    description: saudiToBoliviaData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

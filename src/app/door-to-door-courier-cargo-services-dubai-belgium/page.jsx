@@ -1,21 +1,24 @@
 import DubaiToBelgium from "@/views/LandingPage/DubaiToBelgium";
+import DubaiToBelgiumData from "@/views/LandingPage/DubaiToBelgiumData.js";
 
 export const metadata = {
-  title: "International Cargo & Logistics Services from Dubai to Belgium | ALSI",
-  description: "ALSI Global delivers trusted cargo shipping and logistics services from Dubai to Belgium, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+  title: {
+    absolute: DubaiToBelgiumData.meta.title,
+  },
+  description: DubaiToBelgiumData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-dubai-belgium",
   },
   openGraph: {
-    title: "International Cargo & Logistics Services from Dubai to Belgium | ALSI",
-    description: "ALSI Global delivers trusted cargo shipping and logistics services from Dubai to Belgium, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: DubaiToBelgiumData.meta.title,
+    description: DubaiToBelgiumData.meta.description,
     url: "https://www.alsiglobal.com/door-to-door-courier-cargo-services-dubai-belgium",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "International Cargo & Logistics Services from Dubai to Belgium | ALSI",
-    description: "ALSI Global delivers trusted cargo shipping and logistics services from Dubai to Belgium, offering sea freight, air freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: DubaiToBelgiumData.meta.title,
+    description: DubaiToBelgiumData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

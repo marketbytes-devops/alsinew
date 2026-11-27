@@ -1,19 +1,19 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 import Banner from "../../components/UiComponents/Banner";
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
 
-import landingImage from "../../assets/images/Landing/Kenya/banner-kenya.webp";
-import courierImage from "../../assets/images/Landing/Kenya/courier-kenya.webp";
-import deliveryImg from "../../assets/images/Landing/Kenya/delivery-kenya.webp";
-import serveImg from "../../assets/images/Landing/Kenya/serve-kenya.webp";
-import packingImg from "../../assets/images/Landing/Kenya/packing-kenya.webp";
-import handlingImg from "../../assets/images/Landing/Kenya/handling-kenya.webp";
-import projectImg from "../../assets/images/Landing/Kenya/project-kenya.webp";
-import expertImg from "../../assets/images/Landing/Kenya/expert-kenya.webp";
+const landingImage = "/assets/banner-kenya.webp";
+const courierImage = "/assets/courier-kenya.webp";
+const deliveryImg = "/assets/delivery-kenya.webp";
+const serveImg = "/assets/serve-kenya.webp";
+const packingImg = "/assets/packing-kenya.webp";
+const handlingImg = "/assets/handling-kenya.webp";
+const projectImg = "/assets/project-kenya.webp";
+const expertImg = "/assets/expert-kenya.webp";
 
 import kenyaData from "./kenyaData.js";
 
@@ -36,6 +36,40 @@ const Kenya = () => {
     const [activeIndex, useStateIndex] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
+    
+    useEffect(() => {
+        const applyMeta = () => {
+            if (meta?.title) {
+                document.title = meta.title;
+            }
+            if (meta?.description) {
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute("content", meta.description);
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute("content", meta.description);
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute("content", meta.description);
+            }
+            if (meta?.title) {
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute("content", meta.title);
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute("content", meta.title);
+            }
+        };
+
+        applyMeta();
+        const t1 = setTimeout(applyMeta, 50);
+        const t2 = setTimeout(applyMeta, 200);
+        const t3 = setTimeout(applyMeta, 800);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+        };
+    }, [meta]);
+
     const toggleAccordion = (index) => {
         useStateIndex(activeIndex === index ? null : index);
     };
@@ -45,6 +79,8 @@ const Kenya = () => {
 
     return (
         <>
+            <title>{meta?.title}</title>
+            <meta name="description" content={meta?.description} />
             
 
             {/* Banner Section */}

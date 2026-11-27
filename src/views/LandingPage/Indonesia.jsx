@@ -1,5 +1,5 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
@@ -7,13 +7,13 @@ import Banner from "../../components/UiComponents/Banner";
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
 
 // Main images
-import landingImage from "../../assets/images/Landing/Indonesia/banner-saudi-to-indonesia.webp";
-import courierImage from "../../assets/images/Landing/Indonesia/comprehensive-cargo-shipping-saudi-to-indonesia.webp";
-import deliveryImg from "../../assets/images/Landing/Indonesia/air-freight-services-saudi-to-indonesia.webp";
-import expertImg from "../../assets/images/Landing/Indonesia/freight-forwarding-saudi-to-indonesia.webp";
-import handlingImg from "../../assets/images/Landing/Indonesia/commercial-cargo-saudi-to-indonesia.webp";
-import projectImg from "../../assets/images/Landing/Indonesia/project-cargo-saudi-to-indonesia.webp";
-import serveImg from "../../assets/images/Landing/Indonesia/sea-freight-services-saudi-to-indonesia.webp";
+const landingImage = "/assets/banner-saudi-to-indonesia.webp";
+const courierImage = "/assets/comprehensive-cargo-shipping-saudi-to-indonesia.webp";
+const deliveryImg = "/assets/air-freight-services-saudi-to-indonesia.webp";
+const expertImg = "/assets/freight-forwarding-saudi-to-indonesia.webp";
+const handlingImg = "/assets/commercial-cargo-saudi-to-indonesia.webp";
+const projectImg = "/assets/project-cargo-saudi-to-indonesia.webp";
+const serveImg = "/assets/sea-freight-services-saudi-to-indonesia.webp";
 
 import indonesiaData from "./indonesiaData.js";
 
@@ -36,6 +36,40 @@ const Indonesia = () => {
     const [activeIndex, setActiveIndex] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
+    
+    useEffect(() => {
+        const applyMeta = () => {
+            if (meta?.title) {
+                document.title = meta.title;
+            }
+            if (meta?.description) {
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute("content", meta.description);
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute("content", meta.description);
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute("content", meta.description);
+            }
+            if (meta?.title) {
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute("content", meta.title);
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute("content", meta.title);
+            }
+        };
+
+        applyMeta();
+        const t1 = setTimeout(applyMeta, 50);
+        const t2 = setTimeout(applyMeta, 200);
+        const t3 = setTimeout(applyMeta, 800);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+        };
+    }, [meta]);
+
     const toggleAccordion = (index) => {
         setActiveIndex(activeIndex === index ? null : index);
     };
@@ -45,6 +79,8 @@ const Indonesia = () => {
 
     return (
         <>
+            <title>{meta?.title}</title>
+            <meta name="description" content={meta?.description} />
             
 
             {/* Banner Section */}
