@@ -1,21 +1,24 @@
 import ProjectCargoIndia from "@/views/LandingPage/ProjectCargoIndia";
+import ProjectCargoIndiaData from "@/views/LandingPage/ProjectCargoIndiaData.js";
 
 export const metadata = {
-  title: "ProjectCargoIndia | ALSI Global",
-  description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+  title: {
+    absolute: ProjectCargoIndiaData.meta.title,
+  },
+  description: ProjectCargoIndiaData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/project-cargo-services-in-india",
   },
   openGraph: {
-    title: "ProjectCargoIndia | ALSI Global",
-    description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+    title: ProjectCargoIndiaData.meta.title,
+    description: ProjectCargoIndiaData.meta.description,
     url: "https://www.alsiglobal.com/project-cargo-services-in-india",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ProjectCargoIndia | ALSI Global",
-    description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+    title: ProjectCargoIndiaData.meta.title,
+    description: ProjectCargoIndiaData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

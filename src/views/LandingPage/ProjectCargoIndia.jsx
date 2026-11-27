@@ -1,19 +1,20 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 import Banner from "../../components/UiComponents/Banner";
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
 
-import bannerImg from "../../assets/images/Landing/ProjectCargoIndia/Project Cargo Services in India.webp";
-import managingComplexImg from "../../assets/images/Landing/ProjectCargoIndia/Managing Complex Project Cargo Across India.webp";
-import heavyEquipmentImg from "../../assets/images/Landing/ProjectCargoIndia/Heavy Equipment Transportation for Industrial Projects.webp";
-import odcCargoImg from "../../assets/images/Landing/ProjectCargoIndia/ODC and Heavy Lift Cargo Movement.webp";
-import portToProjectImg from "../../assets/images/Landing/ProjectCargoIndia/Port-to-Project Site Logistics Solutions.webp";
-import renewableEnergyImg from "../../assets/images/Landing/ProjectCargoIndia/Project Cargo Support for Renewable Energy Projects.webp";
-import routeSurveysImg from "../../assets/images/Landing/ProjectCargoIndia/Route Surveys and Permit Management.webp";
-import endToEndImg from "../../assets/images/Landing/ProjectCargoIndia/End-to-End Project Logistics by ALSI Global.webp";
+
+const bannerImg = "/assets/Project Cargo Services in India.webp";
+const managingComplexImg = "/assets/Managing Complex Project Cargo Across India.webp";
+const heavyEquipmentImg = "/assets/Heavy Equipment Transportation for Industrial Projects.webp";
+const odcCargoImg = "/assets/ODC and Heavy Lift Cargo Movement.webp";
+const portToProjectImg = "/assets/Port-to-Project Site Logistics Solutions.webp";
+const renewableEnergyImg = "/assets/Project Cargo Support for Renewable Energy Projects.webp";
+const routeSurveysImg = "/assets/Route Surveys and Permit Management.webp";
+const endToEndImg = "/assets/End-to-End Project Logistics by ALSI Global.webp";
 
 import ProjectCargoIndiaData from "./ProjectCargoIndiaData.js";
 
@@ -36,16 +37,54 @@ const ProjectCargoIndia = () => {
     const [isPopupOpen, setIsPopupOpen] = useState(false);
     const [openFaqIndex, setOpenFaqIndex] = useState(null);
 
+    useEffect(() => {
+        const applyMeta = () => {
+            if (meta?.title) {
+                document.title = meta.title;
+            }
+            if (meta?.description) {
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute("content", meta.description);
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute("content", meta.description);
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute("content", meta.description);
+            }
+            if (meta?.title) {
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute("content", meta.title);
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute("content", meta.title);
+            }
+        };
+
+        applyMeta();
+        const t1 = setTimeout(applyMeta, 50);
+        const t2 = setTimeout(applyMeta, 200);
+        const t3 = setTimeout(applyMeta, 800);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+        };
+    }, [meta]);
+
+
+
     const toggleFaq = (index) => {
         setOpenFaqIndex(openFaqIndex === index ? null : index);
     };
 
     return (
         <div className="bg-white min-h-screen">
+            <title>{meta?.title}</title>
+            <meta name="description" content={meta?.description} />
+
             
 
             {/* Banner Section */}
-            <Banner bgImage={bannerImg} title={hero.title} bgImageAlt={hero.title} />
+            <Banner bgImage={bannerImg} title={hero.title} bgImageAlt={managingComplex.imageAlt} />
 
             {/* Intro Section */}
             <section className="py-12 sm:py-16 bg-[#125194]">

@@ -1,5 +1,5 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -9,10 +9,11 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
 
-import bannerImg from "../../assets/images/Landing/vessel_agency/hero.webp";
-import agentImg from "../../assets/images/Landing/vessel_agency/agent.webp";
-import mapImg from "../../assets/images/Landing/saudi_customs/ports.webp";
-import understandingImg from "../../assets/images/Landing/vessel_agency/understanding.webp";
+
+const bannerImg = "/assets/vessel-agency-hero.webp";
+const agentImg = "/assets/vessel-agency-agent.webp";
+const mapImg = "/assets/vessel-agency-ports.webp";
+const understandingImg = "/assets/vessel-agency-understanding.webp";
 
 import GuideVesselAgencySaudiArabiaData from "./GuideVesselAgencySaudiArabiaData.js";
 

@@ -1,19 +1,20 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 import Banner from "../../components/UiComponents/Banner.jsx";
-import landingImage from "../../assets/images/LandingV1/ChemicalTransportUAE/banner-chemical-transport-uae.webp";
-import courierImage from "../../assets/images/LandingV1/ChemicalTransportUAE/courier-chemical-transport-uae.webp";
-import pickupImg from "../../assets/images/LandingV1/ChemicalTransportUAE/exchange-chemical-transport-uae.webp";
-import deliveryImg from "../../assets/images/LandingV1/ChemicalTransportUAE/accordian-chemical-transport-uae.webp";
-import expertImg from "../../assets/images/LandingV1/ChemicalTransportUAE/expert-chemical-transport-uae.webp";
-import handlingImg from "../../assets/images/LandingV1/ChemicalTransportUAE/serve-chemical-transport-uae.webp";
-import exchangeImg from "../../assets/images/LandingV1/ChemicalTransportUAE/packing-chemical-transport-uae.webp";
-import serveImg from "../../assets/images/LandingV1/ChemicalTransportUAE/handling-chemical-transport-uae.webp";
-import accordianImg from "../../assets/images/LandingV1/ChemicalTransportUAE/delivery-chemical-transport-uae.webp";
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
+const landingImage = "/assets/banner-chemical-transport-uae.webp";
+const courierImage = "/assets/courier-chemical-transport-uae.webp";
+const pickupImg = "/assets/exchange-chemical-transport-uae.webp";
+const deliveryImg = "/assets/accordian-chemical-transport-uae.webp";
+const expertImg = "/assets/expert-chemical-transport-uae.webp";
+const handlingImg = "/assets/serve-chemical-transport-uae.webp";
+const exchangeImg = "/assets/packing-chemical-transport-uae.webp";
+const serveImg = "/assets/handling-chemical-transport-uae.webp";
+const accordianImg = "/assets/delivery-chemical-transport-uae.webp";
+
 import chemicalTransportUAEData from "./chemicalTransportUAEData.js";
 
 const ChemicalTransportUAE = () => {
@@ -33,6 +34,41 @@ const ChemicalTransportUAE = () => {
   const [activeIndex, setActiveIndex] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+    useEffect(() => {
+        const applyMeta = () => {
+            if (meta?.title) {
+                document.title = meta.title;
+            }
+            if (meta?.description) {
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute("content", meta.description);
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute("content", meta.description);
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute("content", meta.description);
+            }
+            if (meta?.title) {
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute("content", meta.title);
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute("content", meta.title);
+            }
+        };
+
+        applyMeta();
+        const t1 = setTimeout(applyMeta, 50);
+        const t2 = setTimeout(applyMeta, 200);
+        const t3 = setTimeout(applyMeta, 800);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+        };
+    }, [meta]);
+
+
+
   const toggleAccordion = (index) => {
     setActiveIndex(activeIndex === index ? null : index);
   };
@@ -46,10 +82,10 @@ const ChemicalTransportUAE = () => {
   };
 
   return (
-    <>
-      
-
-      <Banner bgImage={landingImage} />
+        <>
+            <title>{meta?.title}</title>
+            <meta name="description" content={meta?.description} />
+<Banner bgImage={landingImage} bgImageAlt={services?.imageAlt} />
       <section className="relative w-full bg-[#125194] text-white py-6 sm:py-10">
         <div className="mx-4 sm:mx-8 md:mx-16 lg:mx-28 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-0 items-start">
           <h1

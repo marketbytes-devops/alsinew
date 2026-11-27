@@ -1,19 +1,20 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 import Banner from "../../components/UiComponents/Banner.jsx";
-import landingImage from "../../assets/images/LandingV1/IndustrialChemicalTransportUAE/banner-industrialChemicalTransportUAE.webp";
-import courierImage from "../../assets/images/LandingV1/IndustrialChemicalTransportUAE/courier-industrialChemicalTransportUAE.webp";
-import pickupImg from "../../assets/images/LandingV1/IndustrialChemicalTransportUAE/exchange-industrialChemicalTransportUAE.webp";
-import deliveryImg from "../../assets/images/LandingV1/IndustrialChemicalTransportUAE/accordian-industrialChemicalTransportUAE.webp";
-import expertImg from "../../assets/images/LandingV1/IndustrialChemicalTransportUAE/expert-industrialChemicalTransportUAE.webp";
-import handlingImg from "../../assets/images/LandingV1/IndustrialChemicalTransportUAE/serve-industrialChemicalTransportUAE.webp";
-import exchangeImg from "../../assets/images/LandingV1/IndustrialChemicalTransportUAE/packing-industrialChemicalTransportUAE.webp";
-import serveImg from "../../assets/images/LandingV1/IndustrialChemicalTransportUAE/handling-industrialChemicalTransportUAE.webp";
-import accordianImg from "../../assets/images/LandingV1/IndustrialChemicalTransportUAE/delivery-industrialChemicalTransportUAE.webp";
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
+const landingImage = "/assets/banner-industrialChemicalTransportUAE.webp";
+const courierImage = "/assets/courier-industrialChemicalTransportUAE.webp";
+const pickupImg = "/assets/exchange-industrialChemicalTransportUAE.webp";
+const deliveryImg = "/assets/accordian-industrialChemicalTransportUAE.webp";
+const expertImg = "/assets/expert-industrialChemicalTransportUAE.webp";
+const handlingImg = "/assets/serve-industrialChemicalTransportUAE.webp";
+const exchangeImg = "/assets/packing-industrialChemicalTransportUAE.webp";
+const serveImg = "/assets/handling-industrialChemicalTransportUAE.webp";
+const accordianImg = "/assets/delivery-industrialChemicalTransportUAE.webp";
+
 import industrialChemicalTransportUAEData from "./industrialChemicalTransportUAEData.js";
 
 const IndustrialChemicalTransportUAE = () => {
@@ -33,6 +34,41 @@ const IndustrialChemicalTransportUAE = () => {
   const [activeIndex, setActiveIndex] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+    useEffect(() => {
+        const applyMeta = () => {
+            if (meta?.title) {
+                document.title = meta.title;
+            }
+            if (meta?.description) {
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute("content", meta.description);
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute("content", meta.description);
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute("content", meta.description);
+            }
+            if (meta?.title) {
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute("content", meta.title);
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute("content", meta.title);
+            }
+        };
+
+        applyMeta();
+        const t1 = setTimeout(applyMeta, 50);
+        const t2 = setTimeout(applyMeta, 200);
+        const t3 = setTimeout(applyMeta, 800);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+        };
+    }, [meta]);
+
+
+
   const toggleAccordion = (index) => {
     setActiveIndex(activeIndex === index ? null : index);
   };
@@ -46,10 +82,10 @@ const IndustrialChemicalTransportUAE = () => {
   };
 
   return (
-    <>
-      
-
-      <Banner bgImage={landingImage} />
+        <>
+            <title>{meta?.title}</title>
+            <meta name="description" content={meta?.description} />
+<Banner bgImage={landingImage} bgImageAlt={services?.imageAlt} />
       <section className="relative w-full bg-[#125194] text-white py-6 sm:py-10">
         <div className="mx-4 sm:mx-8 md:mx-16 lg:mx-28 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-0 items-start">
           <h1

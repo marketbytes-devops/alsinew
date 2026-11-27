@@ -1,19 +1,20 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 import Banner from "../../components/UiComponents/Banner.jsx";
-import landingImage from "../../assets/images/LandingV1/HazardousGoodsTransportOman/banner-hazardousGoodsTransportOman.webp";
-import courierImage from "../../assets/images/LandingV1/HazardousGoodsTransportOman/courier-hazardousGoodsTransportOman.webp";
-import pickupImg from "../../assets/images/LandingV1/HazardousGoodsTransportOman/exchange-hazardousGoodsTransportOman.webp";
-import deliveryImg from "../../assets/images/LandingV1/HazardousGoodsTransportOman/accordian-hazardousGoodsTransportOman.webp";
-import expertImg from "../../assets/images/LandingV1/HazardousGoodsTransportOman/expert-hazardousGoodsTransportOman.webp";
-import handlingImg from "../../assets/images/LandingV1/HazardousGoodsTransportOman/serve-hazardousGoodsTransportOman.webp";
-import exchangeImg from "../../assets/images/LandingV1/HazardousGoodsTransportOman/packing-hazardousGoodsTransportOman.webp";
-import serveImg from "../../assets/images/LandingV1/HazardousGoodsTransportOman/handling-hazardousGoodsTransportOman.webp";
-import accordianImg from "../../assets/images/LandingV1/HazardousGoodsTransportOman/delivery-hazardousGoodsTransportOman.webp";
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
+const landingImage = "/assets/banner-hazardousGoodsTransportOman.webp";
+const courierImage = "/assets/courier-hazardousGoodsTransportOman.webp";
+const pickupImg = "/assets/exchange-hazardousGoodsTransportOman.webp";
+const deliveryImg = "/assets/accordian-hazardousGoodsTransportOman.webp";
+const expertImg = "/assets/expert-hazardousGoodsTransportOman.webp";
+const handlingImg = "/assets/serve-hazardousGoodsTransportOman.webp";
+const exchangeImg = "/assets/packing-hazardousGoodsTransportOman.webp";
+const serveImg = "/assets/handling-hazardousGoodsTransportOman.webp";
+const accordianImg = "/assets/delivery-hazardousGoodsTransportOman.webp";
+
 import hazardousGoodsTransportOmanData from "./hazardousGoodsTransportOmanData.js";
 
 const HazardousGoodsTransportOman = () => {
@@ -33,6 +34,41 @@ const HazardousGoodsTransportOman = () => {
   const [activeIndex, setActiveIndex] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+    useEffect(() => {
+        const applyMeta = () => {
+            if (meta?.title) {
+                document.title = meta.title;
+            }
+            if (meta?.description) {
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute("content", meta.description);
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute("content", meta.description);
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute("content", meta.description);
+            }
+            if (meta?.title) {
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute("content", meta.title);
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute("content", meta.title);
+            }
+        };
+
+        applyMeta();
+        const t1 = setTimeout(applyMeta, 50);
+        const t2 = setTimeout(applyMeta, 200);
+        const t3 = setTimeout(applyMeta, 800);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+        };
+    }, [meta]);
+
+
+
   const toggleAccordion = (index) => {
     setActiveIndex(activeIndex === index ? null : index);
   };
@@ -46,10 +82,10 @@ const HazardousGoodsTransportOman = () => {
   };
 
   return (
-    <>
-      
-
-      <Banner bgImage={landingImage} />
+        <>
+            <title>{meta?.title}</title>
+            <meta name="description" content={meta?.description} />
+<Banner bgImage={landingImage} bgImageAlt={services?.imageAlt} />
       <section className="relative w-full bg-[#125194] text-white py-6 sm:py-10">
         <div className="mx-4 sm:mx-8 md:mx-16 lg:mx-28 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-0 items-start">
           <h1
