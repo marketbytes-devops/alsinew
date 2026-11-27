@@ -1,16 +1,17 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 import Banner from "../../components/UiComponents/Banner";
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
 
-import bannerImg from "../../assets/images/Landing/AirFreightOman/AirFreightServiceFromOman.webp";
-import professionalAirFreightImg from "../../assets/images/Landing/AirFreightOman/Professional Air Cargo Solutions from Oman.webp";
-import whenRightChoiceImg from "../../assets/images/Landing/AirFreightOman/When Businesses in Oman Use Air Freight.webp";
-import specializedCargoImg from "../../assets/images/Landing/AirFreightOman/Specialized Air Cargo from Oman.webp";
-import doorToDoorImg from "../../assets/images/Landing/AirFreightOman/Door-to-Door and Airport Air Freight Options in Oman.webp";
+
+const bannerImg = "/assets/AirFreightServiceFromOman.webp";
+const professionalAirFreightImg = "/assets/Professional Air Cargo Solutions from Oman.webp";
+const whenRightChoiceImg = "/assets/When Businesses in Oman Use Air Freight.webp";
+const specializedCargoImg = "/assets/Specialized Air Cargo from Oman.webp";
+const doorToDoorImg = "/assets/Door-to-Door and Airport Air Freight Options in Oman.webp";
 
 import AirFreightOmanData from "./AirFreightOmanData.js";
 
@@ -36,6 +37,41 @@ const AirFreightOman = () => {
     const [activeIndex, useStateIndex] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
+    useEffect(() => {
+        const applyMeta = () => {
+            if (meta?.title) {
+                document.title = meta.title;
+            }
+            if (meta?.description) {
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute("content", meta.description);
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute("content", meta.description);
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute("content", meta.description);
+            }
+            if (meta?.title) {
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute("content", meta.title);
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute("content", meta.title);
+            }
+        };
+
+        applyMeta();
+        const t1 = setTimeout(applyMeta, 50);
+        const t2 = setTimeout(applyMeta, 200);
+        const t3 = setTimeout(applyMeta, 800);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+        };
+    }, [meta]);
+
+
+
     const toggleAccordion = (index) => {
         useStateIndex(activeIndex === index ? null : index);
     };
@@ -45,13 +81,13 @@ const AirFreightOman = () => {
 
     return (
         <>
-            
-
-            {/* Banner Section */}
+            <title>{meta?.title}</title>
+            <meta name="description" content={meta?.description} />
+{/* Banner Section */}
             <Banner 
                 bgImage={bannerImg} 
                 title={hero.title} 
-                bgImageAlt={hero.title} 
+                bgImageAlt={professionalAirFreight.imageAlt} 
                 heightClass="h-[500px] md:h-[400px] "
                 backgroundPosition="bottom center"
             />

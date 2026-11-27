@@ -1,16 +1,17 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 import Banner from "../../components/UiComponents/Banner";
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
 
-import bannerImg from "../../assets/images/Landing/AirFreightQatar/Air Freight Services from Qatar.webp";
-import professionalAirFreightImg from "../../assets/images/Landing/AirFreightQatar/Professional Air Freight Solutions from Qatar.webp";
-import whenRightChoiceImg from "../../assets/images/Landing/AirFreightQatar/When Air Freight Is the Right Choice in Qatar.webp";
-import specializedCargoImg from "../../assets/images/Landing/AirFreightQatar/Specialized Air Cargo Solutions in Qatar.webp";
-import doorToDoorImg from "../../assets/images/Landing/AirFreightQatar/Door-to-Door and Airport-to-Airport Air Freight in Qatar.webp";
+
+const bannerImg = "/assets/Air Freight Services from Qatar.webp";
+const professionalAirFreightImg = "/assets/Professional Air Freight Solutions from Qatar.webp";
+const whenRightChoiceImg = "/assets/When Air Freight Is the Right Choice in Qatar.webp";
+const specializedCargoImg = "/assets/Specialized Air Cargo Solutions in Qatar.webp";
+const doorToDoorImg = "/assets/Door-to-Door and Airport-to-Airport Air Freight in Qatar.webp";
 
 import AirFreightQatarData from "./AirFreightQatarData.js";
 
@@ -36,6 +37,41 @@ const AirFreightQatar = () => {
     const [activeIndex, useStateIndex] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
+    useEffect(() => {
+        const applyMeta = () => {
+            if (meta?.title) {
+                document.title = meta.title;
+            }
+            if (meta?.description) {
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute("content", meta.description);
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute("content", meta.description);
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute("content", meta.description);
+            }
+            if (meta?.title) {
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute("content", meta.title);
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute("content", meta.title);
+            }
+        };
+
+        applyMeta();
+        const t1 = setTimeout(applyMeta, 50);
+        const t2 = setTimeout(applyMeta, 200);
+        const t3 = setTimeout(applyMeta, 800);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+        };
+    }, [meta]);
+
+
+
     const toggleAccordion = (index) => {
         useStateIndex(activeIndex === index ? null : index);
     };
@@ -45,10 +81,10 @@ const AirFreightQatar = () => {
 
     return (
         <>
-            
-
-            {/* Banner Section */}
-            <Banner bgImage={bannerImg} title={hero.title} bgImageAlt="Air Freight Services from Qatar" />
+            <title>{meta?.title}</title>
+            <meta name="description" content={meta?.description} />
+{/* Banner Section */}
+            <Banner bgImage={bannerImg} title={hero.title} bgImageAlt={professionalAirFreight.imageAlt} />
 
             {/* Hero Section */}
             <section className="relative w-full bg-[#125194] text-white py-12 sm:py-16 border-b border-white/10">
@@ -226,7 +262,7 @@ const AirFreightQatar = () => {
                         <div className="flex items-center justify-center order-1 lg:order-2">
                             <img
                                 src={doorToDoorImg?.src || doorToDoorImg}
-                                alt="Door-to-Door and Airport-to-Airport Air Freight"
+                                alt={cargoCollection?.imageAlt || "Cargo Collection Qatar"}
                                 className="w-full h-auto max-h-[450px] object-cover rounded-2xl shadow-xl border border-gray-100"
                             />
                         </div>

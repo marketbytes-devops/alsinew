@@ -1,21 +1,24 @@
 import ProjectCargoQatar from "@/views/LandingPage/ProjectCargoQatar";
+import ProjectCargoQatarData from "@/views/LandingPage/ProjectCargoQatarData.js";
 
 export const metadata = {
-  title: "ProjectCargoQatar | ALSI Global",
-  description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+  title: {
+    absolute: ProjectCargoQatarData.meta.title,
+  },
+  description: ProjectCargoQatarData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/project-cargo-services-in-qatar",
   },
   openGraph: {
-    title: "ProjectCargoQatar | ALSI Global",
-    description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+    title: ProjectCargoQatarData.meta.title,
+    description: ProjectCargoQatarData.meta.description,
     url: "https://www.alsiglobal.com/project-cargo-services-in-qatar",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ProjectCargoQatar | ALSI Global",
-    description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+    title: ProjectCargoQatarData.meta.title,
+    description: ProjectCargoQatarData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

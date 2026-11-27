@@ -1,21 +1,24 @@
 import AirFreightQatar from "@/views/LandingPage/AirFreightQatar";
+import AirFreightQatarData from "@/views/LandingPage/AirFreightQatarData.js";
 
 export const metadata = {
-  title: "AirFreightQatar | ALSI Global",
-  description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+  title: {
+    absolute: AirFreightQatarData.meta.title,
+  },
+  description: AirFreightQatarData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/air-freight-services-from-qatar",
   },
   openGraph: {
-    title: "AirFreightQatar | ALSI Global",
-    description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+    title: AirFreightQatarData.meta.title,
+    description: AirFreightQatarData.meta.description,
     url: "https://www.alsiglobal.com/air-freight-services-from-qatar",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AirFreightQatar | ALSI Global",
-    description: "Comprehensive international courier and cargo logistics services with ALSI Global.",
+    title: AirFreightQatarData.meta.title,
+    description: AirFreightQatarData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };
