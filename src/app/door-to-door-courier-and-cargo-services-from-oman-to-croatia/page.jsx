@@ -1,21 +1,24 @@
 import OmanToCroatia from "@/views/LandingPage/OmanToCroatia";
+import OmanToCroatiaData from "@/views/LandingPage/OmanToCroatiaData.js";
 
 export const metadata = {
-  title: "International Cargo & Logistics Services from Oman to croatia",
-  description: "ALSI Global provides reliable cargo shipping and logistics services from Oman to Croatia, including air freight, sea freight, customs clearance, and project cargo solutions.",
+  title: {
+    absolute: OmanToCroatiaData.meta.title,
+  },
+  description: OmanToCroatiaData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-courier-and-cargo-services-from-oman-to-croatia",
   },
   openGraph: {
-    title: "International Cargo & Logistics Services from Oman to croatia",
-    description: "ALSI Global provides reliable cargo shipping and logistics services from Oman to Croatia, including air freight, sea freight, customs clearance, and project cargo solutions.",
+    title: OmanToCroatiaData.meta.title,
+    description: OmanToCroatiaData.meta.description,
     url: "https://www.alsiglobal.com/door-to-door-courier-and-cargo-services-from-oman-to-croatia",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "International Cargo & Logistics Services from Oman to croatia",
-    description: "ALSI Global provides reliable cargo shipping and logistics services from Oman to Croatia, including air freight, sea freight, customs clearance, and project cargo solutions.",
+    title: OmanToCroatiaData.meta.title,
+    description: OmanToCroatiaData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

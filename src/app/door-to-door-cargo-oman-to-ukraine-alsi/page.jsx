@@ -1,21 +1,24 @@
 import OmanToUkraine from "@/views/LandingPage/OmanToUkraine";
+import OmanToUkraineData from "@/views/LandingPage/OmanToUkraineData.js";
 
 export const metadata = {
-  title: "International Cargo & Logistics Services from Oman to Ukraine | ALSI",
-  description: "ALSI Global delivers dependable cargo shipping and logistics services from Oman to Ukraine, providing air freight, sea freight, freight forwarding, customs clearance, and project cargo solutions.",
+  title: {
+    absolute: OmanToUkraineData.meta.title,
+  },
+  description: OmanToUkraineData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/door-to-door-cargo-oman-to-ukraine-alsi",
   },
   openGraph: {
-    title: "International Cargo & Logistics Services from Oman to Ukraine | ALSI",
-    description: "ALSI Global delivers dependable cargo shipping and logistics services from Oman to Ukraine, providing air freight, sea freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: OmanToUkraineData.meta.title,
+    description: OmanToUkraineData.meta.description,
     url: "https://www.alsiglobal.com/door-to-door-cargo-oman-to-ukraine-alsi",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "International Cargo & Logistics Services from Oman to Ukraine | ALSI",
-    description: "ALSI Global delivers dependable cargo shipping and logistics services from Oman to Ukraine, providing air freight, sea freight, freight forwarding, customs clearance, and project cargo solutions.",
+    title: OmanToUkraineData.meta.title,
+    description: OmanToUkraineData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };

@@ -1,5 +1,5 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
@@ -7,13 +7,13 @@ import Banner from "../../components/UiComponents/Banner";
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
 
 // Main images
-import landingImage from "../../assets/images/Landing/omanToUsa/banner-oman-to-usa.webp";
-import reliableCargoImg from "../../assets/images/Landing/omanToUsa/comprehensive-cargo-shipping-oman-to-usa.webp";
-import airFreightImg from "../../assets/images/Landing/omanToUsa/air-freight-services-oman-to-usa.webp";
-import seaFreightImg from "../../assets/images/Landing/omanToUsa/sea-freight-services-oman-to-usa.webp";
-import commercialCargoImg from "../../assets/images/Landing/omanToUsa/commercial-cargo-oman-to-usa.webp";
-import projectCargoImg from "../../assets/images/Landing/omanToUsa/project-cargo-oman-to-usa.webp";
-import freightForwardingImg from "../../assets/images/Landing/omanToUsa/freight-forwarding-oman-to-usa.webp";
+const landingImage = "/assets/banner-oman-to-usa.webp";
+const reliableCargoImg = "/assets/comprehensive-cargo-shipping-oman-to-usa.webp";
+const airFreightImg = "/assets/air-freight-services-oman-to-usa.webp";
+const seaFreightImg = "/assets/sea-freight-services-oman-to-usa.webp";
+const commercialCargoImg = "/assets/commercial-cargo-oman-to-usa.webp";
+const projectCargoImg = "/assets/project-cargo-oman-to-usa.webp";
+const freightForwardingImg = "/assets/freight-forwarding-oman-to-usa.webp";
 
 import OmanToUsaData from "./OmanToUsaData.js";
 
@@ -36,6 +36,40 @@ const OmanToUsa = () => {
     const [activeIndex, setActiveIndex] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
+    
+    useEffect(() => {
+        const applyMeta = () => {
+            if (meta?.title) {
+                document.title = meta.title;
+            }
+            if (meta?.description) {
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute("content", meta.description);
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute("content", meta.description);
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute("content", meta.description);
+            }
+            if (meta?.title) {
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute("content", meta.title);
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute("content", meta.title);
+            }
+        };
+
+        applyMeta();
+        const t1 = setTimeout(applyMeta, 50);
+        const t2 = setTimeout(applyMeta, 200);
+        const t3 = setTimeout(applyMeta, 800);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+        };
+    }, [meta]);
+
     const toggleAccordion = (index) => {
         setActiveIndex(activeIndex === index ? null : index);
     };
@@ -45,6 +79,8 @@ const OmanToUsa = () => {
 
     return (
         <>
+            <title>{meta?.title}</title>
+            <meta name="description" content={meta?.description} />
             
 
             {/* Banner Section */}

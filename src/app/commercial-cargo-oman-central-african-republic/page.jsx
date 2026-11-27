@@ -1,21 +1,24 @@
 import OmanToCentralAfricanRepublicCargo from "@/views/LandingPage/OmanToCentralAfricanRepublicCargo";
+import OmanToCentralAfricanRepublicCargoData from "@/views/LandingPage/OmanToCentralAfricanRepublicCargoData.js";
 
 export const metadata = {
-  title: "Commercial Cargo Services from Oman to Central African Republic",
-  description: "Commercial cargo services from Oman to Central African Republic with air, sea freight, FCL/LCL and customs support.",
+  title: {
+    absolute: OmanToCentralAfricanRepublicCargoData.meta.title,
+  },
+  description: OmanToCentralAfricanRepublicCargoData.meta.description,
   alternates: {
     canonical: "https://www.alsiglobal.com/commercial-cargo-oman-central-african-republic",
   },
   openGraph: {
-    title: "Commercial Cargo Services from Oman to Central African Republic",
-    description: "Commercial cargo services from Oman to Central African Republic with air, sea freight, FCL/LCL and customs support.",
+    title: OmanToCentralAfricanRepublicCargoData.meta.title,
+    description: OmanToCentralAfricanRepublicCargoData.meta.description,
     url: "https://www.alsiglobal.com/commercial-cargo-oman-central-african-republic",
     images: ["/images/og-preview.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Commercial Cargo Services from Oman to Central African Republic",
-    description: "Commercial cargo services from Oman to Central African Republic with air, sea freight, FCL/LCL and customs support.",
+    title: OmanToCentralAfricanRepublicCargoData.meta.title,
+    description: OmanToCentralAfricanRepublicCargoData.meta.description,
     images: ["/images/og-preview.jpg"],
   },
 };
