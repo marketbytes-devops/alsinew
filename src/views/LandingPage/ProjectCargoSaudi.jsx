@@ -1,17 +1,17 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 import Banner from "../../components/UiComponents/Banner";
 import GetQuoteForm from "../../components/UiComponents/Form/GetQuoteForm.js";
 
-import bannerImg from "../../assets/images/Landing/ProjectCargoSaudi/project-cargo-services-in-saudi-arabia.webp";
-import professionalImg from "../../assets/images/Landing/ProjectCargoSaudi/Project Logistics for Saudi Arabia's Growing Industrial Sector.webp";
-import industriesImg from "../../assets/images/Landing/ProjectCargoSaudi/Project Cargo Solutions for Oil, Gas and Petrochemical Industries.webp";
-import transportImg from "../../assets/images/Landing/ProjectCargoSaudi/Multi-Modal Project Cargo Transportation.webp";
-import whyChooseImg from "../../assets/images/Landing/ProjectCargoSaudi/Why Choose ALSI Global for Project Cargo Services in Saudi Arabia.webp";
-import processImg from "../../assets/images/Landing/ProjectCargoSaudi/Heavy Equipment Transportation Across Saudi Arabia.webp";
+const bannerImg = "/assets/project-cargo-services-in-saudi-arabia.webp";
+const professionalImg = "/assets/Project Logistics for Saudi Arabia's Growing Industrial Sector.webp";
+const industriesImg = "/assets/Project Cargo Solutions for Oil, Gas and Petrochemical Industries.webp";
+const transportImg = "/assets/Multi-Modal Project Cargo Transportation.webp";
+const whyChooseImg = "/assets/Why Choose ALSI Global for Project Cargo Services in Saudi Arabia.webp";
+const processImg = "/assets/Heavy Equipment Transportation Across Saudi Arabia.webp";
 
 import ProjectCargoSaudiData from "./ProjectCargoSaudiData.js";
 
@@ -34,12 +34,48 @@ const ProjectCargoSaudi = () => {
     const [isPopupOpen, setIsPopupOpen] = useState(false);
     const [openFaqIndex, setOpenFaqIndex] = useState(null);
 
+    
+    useEffect(() => {
+        const applyMeta = () => {
+            if (meta?.title) {
+                document.title = meta.title;
+            }
+            if (meta?.description) {
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute("content", meta.description);
+                const ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute("content", meta.description);
+                const twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute("content", meta.description);
+            }
+            if (meta?.title) {
+                const ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute("content", meta.title);
+                const twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute("content", meta.title);
+            }
+        };
+
+        applyMeta();
+        const t1 = setTimeout(applyMeta, 50);
+        const t2 = setTimeout(applyMeta, 200);
+        const t3 = setTimeout(applyMeta, 800);
+
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+        };
+    }, [meta]);
+
     const toggleFaq = (index) => {
         setOpenFaqIndex(openFaqIndex === index ? null : index);
     };
 
     return (
         <div className="bg-white min-h-screen">
+            <title>{meta?.title}</title>
+            <meta name="description" content={meta?.description} />
             
 
             {/* Banner Section */}
